@@ -93,6 +93,11 @@ export type JobApplyStatus = Prisma.JobApplyStatusModel
  */
 export type JobApply = Prisma.JobApplyModel
 /**
+ * Model JobApproveLog
+ * 
+ */
+export type JobApproveLog = Prisma.JobApproveLogModel
+/**
  * Model JobSaved
  * 
  */

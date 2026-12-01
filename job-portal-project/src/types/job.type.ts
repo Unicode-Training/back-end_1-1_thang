@@ -1,3 +1,5 @@
+import { JobVerificationStatus } from "../prisma/generated/prisma/enums";
+
 export type JobUpdateData = {
     addressId?: number;
     levelId: number;
@@ -24,4 +26,11 @@ export type JobPublicQuery = {
     workId: string;
     salaryId: string;
     provinceId: number;
+}
+
+export type JobAdminQuery = {
+    page: number;
+    limit: number;
+    q: string;
+    status: JobVerificationStatus
 }

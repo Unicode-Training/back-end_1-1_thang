@@ -6,11 +6,14 @@ import authRouter from "./routes/auth.route";
 import employerRouter from "./routes/employer.route";
 import candidateRouter from "./routes/candidate.route";
 import uploadRouter from "./routes/upload.route";
+import adminRouter from "./routes/admin.route";
+
 import "./socket/index";
 import "./subscribe/index.subscribe";
 import { errorMiddleware, notFoundMiddleware } from "./middlewares/error.middleware";
 const app = express();
 const PORT = process.env.PORT || 3000;
+const routerPrefix = '/api';
 
 //Middleware
 app.use(express.json());
@@ -18,11 +21,12 @@ app.use(cors());
 
 app.use('/storage', express.static(process.cwd() + '/storage'));
 
-app.use('/api', indexRouter);
-app.use('/api/auth', authRouter);
-app.use('/api/employers', employerRouter);
-app.use('/api/candidate', candidateRouter);
-app.use('/api/uploads', uploadRouter)
+app.use(routerPrefix, indexRouter);
+app.use(routerPrefix + '/auth', authRouter);
+app.use(routerPrefix + '/employers', employerRouter);
+app.use(routerPrefix + '/candidate', candidateRouter);
+app.use(routerPrefix + '/uploads', uploadRouter)
+app.use(routerPrefix + '/admin', adminRouter);
 
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);

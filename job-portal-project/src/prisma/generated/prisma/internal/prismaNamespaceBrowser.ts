@@ -66,6 +66,7 @@ export const ModelName = {
   Interest: 'Interest',
   JobApplyStatus: 'JobApplyStatus',
   JobApply: 'JobApply',
+  JobApproveLog: 'JobApproveLog',
   JobSaved: 'JobSaved',
   JobInterest: 'JobInterest',
   JobSkill: 'JobSkill',
@@ -297,6 +298,19 @@ export const JobApplyScalarFieldEnum = {
 } as const
 
 export type JobApplyScalarFieldEnum = (typeof JobApplyScalarFieldEnum)[keyof typeof JobApplyScalarFieldEnum]
+
+
+export const JobApproveLogScalarFieldEnum = {
+  id: 'id',
+  jobId: 'jobId',
+  updateRequired: 'updateRequired',
+  note: 'note',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobApproveLogScalarFieldEnum = (typeof JobApproveLogScalarFieldEnum)[keyof typeof JobApproveLogScalarFieldEnum]
 
 
 export const JobSavedScalarFieldEnum = {
@@ -553,6 +567,14 @@ export const JobApplyStatusOrderByRelevanceFieldEnum = {
 } as const
 
 export type JobApplyStatusOrderByRelevanceFieldEnum = (typeof JobApplyStatusOrderByRelevanceFieldEnum)[keyof typeof JobApplyStatusOrderByRelevanceFieldEnum]
+
+
+export const JobApproveLogOrderByRelevanceFieldEnum = {
+  updateRequired: 'updateRequired',
+  note: 'note'
+} as const
+
+export type JobApproveLogOrderByRelevanceFieldEnum = (typeof JobApproveLogOrderByRelevanceFieldEnum)[keyof typeof JobApproveLogOrderByRelevanceFieldEnum]
 
 
 export const JobOrderByRelevanceFieldEnum = {

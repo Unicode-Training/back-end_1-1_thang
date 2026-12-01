@@ -164,6 +164,30 @@ GET /api/employers/apply/:id
 
 PATCH /api/employers/apply/:id/status
 
+## Candidate
+
+1. Lấy danh sách candidate
+
+GET /api/employers/candidate
+
+2. Lấy chi tiết candidate
+
+GET /api/employers/candidate/:id
+
+## Candidate saved
+
+1. Lấy danh sách candidate đã lưu
+
+GET /api/employers/candidate/saved
+
+2. Lưu candidate
+
+POST /api/employers/candidate/:candidateId/saved
+
+3. Xóa candidate đã lưu
+
+DELETE /api/employers/candidate/:candidateId/saved
+
 ## Public
 
 ### Industry
@@ -255,3 +279,15 @@ POST /api/candidate/apply/:jobId
 13. Cancel Apply
 
 DELETE /api/candidate/apply/:id
+
+14. Lấy danh sách job đã lưu
+
+GET /api/candidate/jobs/saved
+
+15. Lưu job
+
+POST /api/candidate/jobs/:jobId/saved
+
+16. Xóa job đã lưu
+
+DELETE /api/candidate/jobs/:jobId/saved

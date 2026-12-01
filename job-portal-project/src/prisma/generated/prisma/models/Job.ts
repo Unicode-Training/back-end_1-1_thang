@@ -342,6 +342,7 @@ export type JobWhereInput = {
   jobSkills?: Prisma.JobSkillListRelationFilter
   jobApplies?: Prisma.JobApplyListRelationFilter
   jobSaveds?: Prisma.JobSavedListRelationFilter
+  jobApproveLogs?: Prisma.JobApproveLogListRelationFilter
 }
 
 export type JobOrderByWithRelationInput = {
@@ -371,6 +372,7 @@ export type JobOrderByWithRelationInput = {
   jobSkills?: Prisma.JobSkillOrderByRelationAggregateInput
   jobApplies?: Prisma.JobApplyOrderByRelationAggregateInput
   jobSaveds?: Prisma.JobSavedOrderByRelationAggregateInput
+  jobApproveLogs?: Prisma.JobApproveLogOrderByRelationAggregateInput
   _relevance?: Prisma.JobOrderByRelevanceInput
 }
 
@@ -404,6 +406,7 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
   jobSkills?: Prisma.JobSkillListRelationFilter
   jobApplies?: Prisma.JobApplyListRelationFilter
   jobSaveds?: Prisma.JobSavedListRelationFilter
+  jobApproveLogs?: Prisma.JobApproveLogListRelationFilter
 }, "id">
 
 export type JobOrderByWithAggregationInput = {
@@ -472,6 +475,7 @@ export type JobCreateInput = {
   jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateInput = {
@@ -495,6 +499,7 @@ export type JobUncheckedCreateInput = {
   jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobUpdateInput = {
@@ -517,6 +522,7 @@ export type JobUpdateInput = {
   jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateInput = {
@@ -540,6 +546,7 @@ export type JobUncheckedUpdateInput = {
   jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateManyInput = {
@@ -832,6 +839,20 @@ export type JobUpdateOneRequiredWithoutJobAppliesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.JobUpdateToOneWithWhereWithoutJobAppliesInput, Prisma.JobUpdateWithoutJobAppliesInput>, Prisma.JobUncheckedUpdateWithoutJobAppliesInput>
 }
 
+export type JobCreateNestedOneWithoutJobApproveLogsInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutJobApproveLogsInput, Prisma.JobUncheckedCreateWithoutJobApproveLogsInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutJobApproveLogsInput
+  connect?: Prisma.JobWhereUniqueInput
+}
+
+export type JobUpdateOneRequiredWithoutJobApproveLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutJobApproveLogsInput, Prisma.JobUncheckedCreateWithoutJobApproveLogsInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutJobApproveLogsInput
+  upsert?: Prisma.JobUpsertWithoutJobApproveLogsInput
+  connect?: Prisma.JobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JobUpdateToOneWithWhereWithoutJobApproveLogsInput, Prisma.JobUpdateWithoutJobApproveLogsInput>, Prisma.JobUncheckedUpdateWithoutJobApproveLogsInput>
+}
+
 export type JobCreateNestedOneWithoutJobSavedsInput = {
   create?: Prisma.XOR<Prisma.JobCreateWithoutJobSavedsInput, Prisma.JobUncheckedCreateWithoutJobSavedsInput>
   connectOrCreate?: Prisma.JobCreateOrConnectWithoutJobSavedsInput
@@ -1023,6 +1044,7 @@ export type JobCreateWithoutAddressInput = {
   jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutAddressInput = {
@@ -1045,6 +1067,7 @@ export type JobUncheckedCreateWithoutAddressInput = {
   jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutAddressInput = {
@@ -1114,6 +1137,7 @@ export type JobCreateWithoutCompanyInput = {
   jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutCompanyInput = {
@@ -1136,6 +1160,7 @@ export type JobUncheckedCreateWithoutCompanyInput = {
   jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutCompanyInput = {
@@ -1183,6 +1208,7 @@ export type JobCreateWithoutExpInput = {
   jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutExpInput = {
@@ -1205,6 +1231,7 @@ export type JobUncheckedCreateWithoutExpInput = {
   jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutExpInput = {
@@ -1252,6 +1279,7 @@ export type JobCreateWithoutJobAppliesInput = {
   jobInterests?: Prisma.JobInterestCreateNestedManyWithoutJobInput
   jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutJobAppliesInput = {
@@ -1274,6 +1302,7 @@ export type JobUncheckedCreateWithoutJobAppliesInput = {
   jobInterests?: Prisma.JobInterestUncheckedCreateNestedManyWithoutJobInput
   jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutJobAppliesInput = {
@@ -1311,6 +1340,7 @@ export type JobUpdateWithoutJobAppliesInput = {
   jobInterests?: Prisma.JobInterestUpdateManyWithoutJobNestedInput
   jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutJobAppliesInput = {
@@ -1333,6 +1363,113 @@ export type JobUncheckedUpdateWithoutJobAppliesInput = {
   jobInterests?: Prisma.JobInterestUncheckedUpdateManyWithoutJobNestedInput
   jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type JobCreateWithoutJobApproveLogsInput = {
+  quantity?: number
+  name: string
+  description: string
+  requirement: string
+  expire?: Date | string | null
+  verificationStatus?: $Enums.JobVerificationStatus
+  rejectReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutJobsInput
+  address?: Prisma.CompanyAddressCreateNestedOneWithoutJobsInput
+  level: Prisma.LevelCreateNestedOneWithoutJobsInput
+  exp: Prisma.ExpCreateNestedOneWithoutJobsInput
+  salary?: Prisma.SalaryCreateNestedOneWithoutJobsInput
+  work?: Prisma.WorkCreateNestedOneWithoutJobsInput
+  jobInterests?: Prisma.JobInterestCreateNestedManyWithoutJobInput
+  jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
+  jobApplies?: Prisma.JobApplyCreateNestedManyWithoutJobInput
+  jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutJobInput
+}
+
+export type JobUncheckedCreateWithoutJobApproveLogsInput = {
+  id?: number
+  companyId: number
+  addressId?: number | null
+  levelId: number
+  expId: number
+  salaryId?: number | null
+  workId?: number | null
+  quantity?: number
+  name: string
+  description: string
+  requirement: string
+  expire?: Date | string | null
+  verificationStatus?: $Enums.JobVerificationStatus
+  rejectReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobInterests?: Prisma.JobInterestUncheckedCreateNestedManyWithoutJobInput
+  jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
+  jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutJobInput
+  jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobCreateOrConnectWithoutJobApproveLogsInput = {
+  where: Prisma.JobWhereUniqueInput
+  create: Prisma.XOR<Prisma.JobCreateWithoutJobApproveLogsInput, Prisma.JobUncheckedCreateWithoutJobApproveLogsInput>
+}
+
+export type JobUpsertWithoutJobApproveLogsInput = {
+  update: Prisma.XOR<Prisma.JobUpdateWithoutJobApproveLogsInput, Prisma.JobUncheckedUpdateWithoutJobApproveLogsInput>
+  create: Prisma.XOR<Prisma.JobCreateWithoutJobApproveLogsInput, Prisma.JobUncheckedCreateWithoutJobApproveLogsInput>
+  where?: Prisma.JobWhereInput
+}
+
+export type JobUpdateToOneWithWhereWithoutJobApproveLogsInput = {
+  where?: Prisma.JobWhereInput
+  data: Prisma.XOR<Prisma.JobUpdateWithoutJobApproveLogsInput, Prisma.JobUncheckedUpdateWithoutJobApproveLogsInput>
+}
+
+export type JobUpdateWithoutJobApproveLogsInput = {
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  requirement?: Prisma.StringFieldUpdateOperationsInput | string
+  expire?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationStatus?: Prisma.EnumJobVerificationStatusFieldUpdateOperationsInput | $Enums.JobVerificationStatus
+  rejectReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutJobsNestedInput
+  address?: Prisma.CompanyAddressUpdateOneWithoutJobsNestedInput
+  level?: Prisma.LevelUpdateOneRequiredWithoutJobsNestedInput
+  exp?: Prisma.ExpUpdateOneRequiredWithoutJobsNestedInput
+  salary?: Prisma.SalaryUpdateOneWithoutJobsNestedInput
+  work?: Prisma.WorkUpdateOneWithoutJobsNestedInput
+  jobInterests?: Prisma.JobInterestUpdateManyWithoutJobNestedInput
+  jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
+  jobApplies?: Prisma.JobApplyUpdateManyWithoutJobNestedInput
+  jobSaveds?: Prisma.JobSavedUpdateManyWithoutJobNestedInput
+}
+
+export type JobUncheckedUpdateWithoutJobApproveLogsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  companyId?: Prisma.IntFieldUpdateOperationsInput | number
+  addressId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  levelId?: Prisma.IntFieldUpdateOperationsInput | number
+  expId?: Prisma.IntFieldUpdateOperationsInput | number
+  salaryId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  requirement?: Prisma.StringFieldUpdateOperationsInput | string
+  expire?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verificationStatus?: Prisma.EnumJobVerificationStatusFieldUpdateOperationsInput | $Enums.JobVerificationStatus
+  rejectReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobInterests?: Prisma.JobInterestUncheckedUpdateManyWithoutJobNestedInput
+  jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
+  jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutJobNestedInput
+  jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateWithoutJobSavedsInput = {
@@ -1354,6 +1491,7 @@ export type JobCreateWithoutJobSavedsInput = {
   jobInterests?: Prisma.JobInterestCreateNestedManyWithoutJobInput
   jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutJobSavedsInput = {
@@ -1376,6 +1514,7 @@ export type JobUncheckedCreateWithoutJobSavedsInput = {
   jobInterests?: Prisma.JobInterestUncheckedCreateNestedManyWithoutJobInput
   jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutJobSavedsInput = {
@@ -1413,6 +1552,7 @@ export type JobUpdateWithoutJobSavedsInput = {
   jobInterests?: Prisma.JobInterestUpdateManyWithoutJobNestedInput
   jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutJobSavedsInput = {
@@ -1435,6 +1575,7 @@ export type JobUncheckedUpdateWithoutJobSavedsInput = {
   jobInterests?: Prisma.JobInterestUncheckedUpdateManyWithoutJobNestedInput
   jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateWithoutJobInterestsInput = {
@@ -1456,6 +1597,7 @@ export type JobCreateWithoutJobInterestsInput = {
   jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutJobInterestsInput = {
@@ -1478,6 +1620,7 @@ export type JobUncheckedCreateWithoutJobInterestsInput = {
   jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutJobInterestsInput = {
@@ -1515,6 +1658,7 @@ export type JobUpdateWithoutJobInterestsInput = {
   jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutJobInterestsInput = {
@@ -1537,6 +1681,7 @@ export type JobUncheckedUpdateWithoutJobInterestsInput = {
   jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateWithoutJobSkillsInput = {
@@ -1558,6 +1703,7 @@ export type JobCreateWithoutJobSkillsInput = {
   jobInterests?: Prisma.JobInterestCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutJobSkillsInput = {
@@ -1580,6 +1726,7 @@ export type JobUncheckedCreateWithoutJobSkillsInput = {
   jobInterests?: Prisma.JobInterestUncheckedCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutJobSkillsInput = {
@@ -1617,6 +1764,7 @@ export type JobUpdateWithoutJobSkillsInput = {
   jobInterests?: Prisma.JobInterestUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutJobSkillsInput = {
@@ -1639,6 +1787,7 @@ export type JobUncheckedUpdateWithoutJobSkillsInput = {
   jobInterests?: Prisma.JobInterestUncheckedUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobCreateWithoutLevelInput = {
@@ -1660,6 +1809,7 @@ export type JobCreateWithoutLevelInput = {
   jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutLevelInput = {
@@ -1682,6 +1832,7 @@ export type JobUncheckedCreateWithoutLevelInput = {
   jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutLevelInput = {
@@ -1729,6 +1880,7 @@ export type JobCreateWithoutSalaryInput = {
   jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutSalaryInput = {
@@ -1751,6 +1903,7 @@ export type JobUncheckedCreateWithoutSalaryInput = {
   jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutSalaryInput = {
@@ -1798,6 +1951,7 @@ export type JobCreateWithoutWorkInput = {
   jobSkills?: Prisma.JobSkillCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogCreateNestedManyWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutWorkInput = {
@@ -1820,6 +1974,7 @@ export type JobUncheckedCreateWithoutWorkInput = {
   jobSkills?: Prisma.JobSkillUncheckedCreateNestedManyWithoutJobInput
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutJobInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutJobInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutWorkInput = {
@@ -1885,6 +2040,7 @@ export type JobUpdateWithoutAddressInput = {
   jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutAddressInput = {
@@ -1907,6 +2063,7 @@ export type JobUncheckedUpdateWithoutAddressInput = {
   jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutAddressInput = {
@@ -1964,6 +2121,7 @@ export type JobUpdateWithoutCompanyInput = {
   jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutCompanyInput = {
@@ -1986,6 +2144,7 @@ export type JobUncheckedUpdateWithoutCompanyInput = {
   jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutCompanyInput = {
@@ -2043,6 +2202,7 @@ export type JobUpdateWithoutExpInput = {
   jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutExpInput = {
@@ -2065,6 +2225,7 @@ export type JobUncheckedUpdateWithoutExpInput = {
   jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutExpInput = {
@@ -2122,6 +2283,7 @@ export type JobUpdateWithoutLevelInput = {
   jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutLevelInput = {
@@ -2144,6 +2306,7 @@ export type JobUncheckedUpdateWithoutLevelInput = {
   jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutLevelInput = {
@@ -2201,6 +2364,7 @@ export type JobUpdateWithoutSalaryInput = {
   jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutSalaryInput = {
@@ -2223,6 +2387,7 @@ export type JobUncheckedUpdateWithoutSalaryInput = {
   jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutSalaryInput = {
@@ -2280,6 +2445,7 @@ export type JobUpdateWithoutWorkInput = {
   jobSkills?: Prisma.JobSkillUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutWorkInput = {
@@ -2302,6 +2468,7 @@ export type JobUncheckedUpdateWithoutWorkInput = {
   jobSkills?: Prisma.JobSkillUncheckedUpdateManyWithoutJobNestedInput
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutJobNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutJobNestedInput
+  jobApproveLogs?: Prisma.JobApproveLogUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutWorkInput = {
@@ -2332,6 +2499,7 @@ export type JobCountOutputType = {
   jobSkills: number
   jobApplies: number
   jobSaveds: number
+  jobApproveLogs: number
 }
 
 export type JobCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2339,6 +2507,7 @@ export type JobCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.In
   jobSkills?: boolean | JobCountOutputTypeCountJobSkillsArgs
   jobApplies?: boolean | JobCountOutputTypeCountJobAppliesArgs
   jobSaveds?: boolean | JobCountOutputTypeCountJobSavedsArgs
+  jobApproveLogs?: boolean | JobCountOutputTypeCountJobApproveLogsArgs
 }
 
 /**
@@ -2379,6 +2548,13 @@ export type JobCountOutputTypeCountJobSavedsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.JobSavedWhereInput
 }
 
+/**
+ * JobCountOutputType without action
+ */
+export type JobCountOutputTypeCountJobApproveLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobApproveLogWhereInput
+}
+
 
 export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2407,6 +2583,7 @@ export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   jobSkills?: boolean | Prisma.Job$jobSkillsArgs<ExtArgs>
   jobApplies?: boolean | Prisma.Job$jobAppliesArgs<ExtArgs>
   jobSaveds?: boolean | Prisma.Job$jobSavedsArgs<ExtArgs>
+  jobApproveLogs?: boolean | Prisma.Job$jobApproveLogsArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["job"]>
 
@@ -2443,6 +2620,7 @@ export type JobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   jobSkills?: boolean | Prisma.Job$jobSkillsArgs<ExtArgs>
   jobApplies?: boolean | Prisma.Job$jobAppliesArgs<ExtArgs>
   jobSaveds?: boolean | Prisma.Job$jobSavedsArgs<ExtArgs>
+  jobApproveLogs?: boolean | Prisma.Job$jobApproveLogsArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -2459,6 +2637,7 @@ export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     jobSkills: Prisma.$JobSkillPayload<ExtArgs>[]
     jobApplies: Prisma.$JobApplyPayload<ExtArgs>[]
     jobSaveds: Prisma.$JobSavedPayload<ExtArgs>[]
+    jobApproveLogs: Prisma.$JobApproveLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2827,6 +3006,7 @@ export interface Prisma__JobClient<T, Null = never, ExtArgs extends runtime.Type
   jobSkills<T extends Prisma.Job$jobSkillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$jobSkillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobSkillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   jobApplies<T extends Prisma.Job$jobAppliesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$jobAppliesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobApplyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   jobSaveds<T extends Prisma.Job$jobSavedsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$jobSavedsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobSavedPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  jobApproveLogs<T extends Prisma.Job$jobApproveLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$jobApproveLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobApproveLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3370,6 +3550,30 @@ export type Job$jobSavedsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.JobSavedScalarFieldEnum | Prisma.JobSavedScalarFieldEnum[]
+}
+
+/**
+ * Job.jobApproveLogs
+ */
+export type Job$jobApproveLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobApproveLog
+   */
+  select?: Prisma.JobApproveLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobApproveLog
+   */
+  omit?: Prisma.JobApproveLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobApproveLogInclude<ExtArgs> | null
+  where?: Prisma.JobApproveLogWhereInput
+  orderBy?: Prisma.JobApproveLogOrderByWithRelationInput | Prisma.JobApproveLogOrderByWithRelationInput[]
+  cursor?: Prisma.JobApproveLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobApproveLogScalarFieldEnum | Prisma.JobApproveLogScalarFieldEnum[]
 }
 
 /**

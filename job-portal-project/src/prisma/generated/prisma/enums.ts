@@ -37,6 +37,17 @@ export const JobApplyStatusEnum = {
 export type JobApplyStatusEnum = (typeof JobApplyStatusEnum)[keyof typeof JobApplyStatusEnum]
 
 
+export const JobApproveLogStatus = {
+  PENDING: 'PENDING',
+  SUBMITED: 'SUBMITED',
+  REJECTED: 'REJECTED',
+  APPROVE: 'APPROVE',
+  CANCEL: 'CANCEL'
+} as const
+
+export type JobApproveLogStatus = (typeof JobApproveLogStatus)[keyof typeof JobApproveLogStatus]
+
+
 export const JobVerificationStatus = {
   PENDING: 'PENDING',
   APPROVE: 'APPROVE',

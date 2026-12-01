@@ -253,6 +253,23 @@ export type EnumJobApplyStatusEnumWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumJobApplyStatusEnumFilter<$PrismaModel>
 }
 
+export type EnumJobApproveLogStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.JobApproveLogStatus | Prisma.EnumJobApproveLogStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.JobApproveLogStatus[]
+  notIn?: $Enums.JobApproveLogStatus[]
+  not?: Prisma.NestedEnumJobApproveLogStatusFilter<$PrismaModel> | $Enums.JobApproveLogStatus
+}
+
+export type EnumJobApproveLogStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.JobApproveLogStatus | Prisma.EnumJobApproveLogStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.JobApproveLogStatus[]
+  notIn?: $Enums.JobApproveLogStatus[]
+  not?: Prisma.NestedEnumJobApproveLogStatusWithAggregatesFilter<$PrismaModel> | $Enums.JobApproveLogStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumJobApproveLogStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumJobApproveLogStatusFilter<$PrismaModel>
+}
+
 export type EnumJobVerificationStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.JobVerificationStatus | Prisma.EnumJobVerificationStatusFieldRefInput<$PrismaModel>
   in?: $Enums.JobVerificationStatus[]
@@ -558,6 +575,23 @@ export type NestedEnumJobApplyStatusEnumWithAggregatesFilter<$PrismaModel = neve
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumJobApplyStatusEnumFilter<$PrismaModel>
   _max?: Prisma.NestedEnumJobApplyStatusEnumFilter<$PrismaModel>
+}
+
+export type NestedEnumJobApproveLogStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.JobApproveLogStatus | Prisma.EnumJobApproveLogStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.JobApproveLogStatus[]
+  notIn?: $Enums.JobApproveLogStatus[]
+  not?: Prisma.NestedEnumJobApproveLogStatusFilter<$PrismaModel> | $Enums.JobApproveLogStatus
+}
+
+export type NestedEnumJobApproveLogStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.JobApproveLogStatus | Prisma.EnumJobApproveLogStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.JobApproveLogStatus[]
+  notIn?: $Enums.JobApproveLogStatus[]
+  not?: Prisma.NestedEnumJobApproveLogStatusWithAggregatesFilter<$PrismaModel> | $Enums.JobApproveLogStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumJobApproveLogStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumJobApproveLogStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumJobVerificationStatusFilter<$PrismaModel = never> = {

@@ -19,7 +19,8 @@
     "seed:level": "tsx src/prisma/seed/level.ts",
     "seed:exp": "tsx src/prisma/seed/exp.ts",
     "seed:salary": "tsx src/prisma/seed/salary.ts",
-    "seed:work": "tsx src/prisma/seed/work.ts"
+    "seed:work": "tsx src/prisma/seed/work.ts",
+    "seed:admin": "tsx src/prisma/seed/admin.ts"
   },
   "keywords": [],
   "author": "",

@@ -29,6 +29,9 @@ export const authService = {
         };
     },
     async register(regsiterData: User) {
+        if (regsiterData.role === 'ADMIN') {
+            throw new HttpException('Disable register', 403);
+        }
         const user = await userService.create(regsiterData);
         if (user.role === 'CANDIDATE') {
             await candidateService.create({

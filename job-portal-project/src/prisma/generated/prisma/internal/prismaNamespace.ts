@@ -412,6 +412,7 @@ export const ModelName = {
   Interest: 'Interest',
   JobApplyStatus: 'JobApplyStatus',
   JobApply: 'JobApply',
+  JobApproveLog: 'JobApproveLog',
   JobSaved: 'JobSaved',
   JobInterest: 'JobInterest',
   JobSkill: 'JobSkill',
@@ -438,7 +439,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "candidateExp" | "candidateEducation" | "candidateSaved" | "candidateSkill" | "candidate" | "companyAddress" | "companyDocument" | "companyScale" | "company" | "employerProfile" | "exp" | "industry" | "interest" | "jobApplyStatus" | "jobApply" | "jobSaved" | "jobInterest" | "jobSkill" | "job" | "level" | "province" | "salary" | "skill" | "user" | "ward" | "work"
+    modelProps: "candidateExp" | "candidateEducation" | "candidateSaved" | "candidateSkill" | "candidate" | "companyAddress" | "companyDocument" | "companyScale" | "company" | "employerProfile" | "exp" | "industry" | "interest" | "jobApplyStatus" | "jobApply" | "jobApproveLog" | "jobSaved" | "jobInterest" | "jobSkill" | "job" | "level" | "province" | "salary" | "skill" | "user" | "ward" | "work"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1432,6 +1433,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    JobApproveLog: {
+      payload: Prisma.$JobApproveLogPayload<ExtArgs>
+      fields: Prisma.JobApproveLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.JobApproveLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobApproveLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.JobApproveLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobApproveLogPayload>
+        }
+        findFirst: {
+          args: Prisma.JobApproveLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobApproveLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.JobApproveLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobApproveLogPayload>
+        }
+        findMany: {
+          args: Prisma.JobApproveLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobApproveLogPayload>[]
+        }
+        create: {
+          args: Prisma.JobApproveLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobApproveLogPayload>
+        }
+        createMany: {
+          args: Prisma.JobApproveLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.JobApproveLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobApproveLogPayload>
+        }
+        update: {
+          args: Prisma.JobApproveLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobApproveLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.JobApproveLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.JobApproveLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.JobApproveLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobApproveLogPayload>
+        }
+        aggregate: {
+          args: Prisma.JobApproveLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateJobApproveLog>
+        }
+        groupBy: {
+          args: Prisma.JobApproveLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobApproveLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.JobApproveLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobApproveLogCountAggregateOutputType> | number
+        }
+      }
+    }
     JobSaved: {
       payload: Prisma.$JobSavedPayload<ExtArgs>
       fields: Prisma.JobSavedFieldRefs
@@ -2401,6 +2468,19 @@ export const JobApplyScalarFieldEnum = {
 export type JobApplyScalarFieldEnum = (typeof JobApplyScalarFieldEnum)[keyof typeof JobApplyScalarFieldEnum]
 
 
+export const JobApproveLogScalarFieldEnum = {
+  id: 'id',
+  jobId: 'jobId',
+  updateRequired: 'updateRequired',
+  note: 'note',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobApproveLogScalarFieldEnum = (typeof JobApproveLogScalarFieldEnum)[keyof typeof JobApproveLogScalarFieldEnum]
+
+
 export const JobSavedScalarFieldEnum = {
   id: 'id',
   candidateId: 'candidateId',
@@ -2657,6 +2737,14 @@ export const JobApplyStatusOrderByRelevanceFieldEnum = {
 export type JobApplyStatusOrderByRelevanceFieldEnum = (typeof JobApplyStatusOrderByRelevanceFieldEnum)[keyof typeof JobApplyStatusOrderByRelevanceFieldEnum]
 
 
+export const JobApproveLogOrderByRelevanceFieldEnum = {
+  updateRequired: 'updateRequired',
+  note: 'note'
+} as const
+
+export type JobApproveLogOrderByRelevanceFieldEnum = (typeof JobApproveLogOrderByRelevanceFieldEnum)[keyof typeof JobApproveLogOrderByRelevanceFieldEnum]
+
+
 export const JobOrderByRelevanceFieldEnum = {
   name: 'name',
   description: 'description',
@@ -2770,6 +2858,13 @@ export type EnumEmployerVerificationStatusFieldRefInput<$PrismaModel> = FieldRef
  * Reference to a field of type 'JobApplyStatusEnum'
  */
 export type EnumJobApplyStatusEnumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JobApplyStatusEnum'>
+    
+
+
+/**
+ * Reference to a field of type 'JobApproveLogStatus'
+ */
+export type EnumJobApproveLogStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JobApproveLogStatus'>
     
 
 
@@ -2966,6 +3061,7 @@ export type GlobalOmitConfig = {
   interest?: Prisma.InterestOmit
   jobApplyStatus?: Prisma.JobApplyStatusOmit
   jobApply?: Prisma.JobApplyOmit
+  jobApproveLog?: Prisma.JobApproveLogOmit
   jobSaved?: Prisma.JobSavedOmit
   jobInterest?: Prisma.JobInterestOmit
   jobSkill?: Prisma.JobSkillOmit

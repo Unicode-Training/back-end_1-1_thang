@@ -1,0 +1,20 @@
+enum JobApproveLogStatus {
+    PENDING
+    SUBMITED
+    REJECTED
+    APPROVE
+    CANCEL
+}
+
+model JobApproveLog {
+    id             Int                 @id @default(autoincrement())
+    jobId          Int
+    job            Job                 @relation(fields: [jobId], references: [id])
+    updateRequired String              @db.Text()
+    note           String?             @db.Text()
+    status         JobApproveLogStatus @default(PENDING)
+    createdAt      DateTime            @default(now()) @db.Timestamp()
+    updatedAt      DateTime            @default(now()) @updatedAt @db.Timestamp()
+
+    @@map("jobs_approve_logs")
+}
