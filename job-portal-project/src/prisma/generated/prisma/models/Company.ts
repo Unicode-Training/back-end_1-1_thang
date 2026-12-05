@@ -48,6 +48,7 @@ export type CompanyMinAggregateOutputType = {
   taxNumber: string | null
   shortDescription: string | null
   description: string | null
+  reasonRejected: string | null
   verificationStatus: $Enums.VerificationStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -63,6 +64,7 @@ export type CompanyMaxAggregateOutputType = {
   taxNumber: string | null
   shortDescription: string | null
   description: string | null
+  reasonRejected: string | null
   verificationStatus: $Enums.VerificationStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -78,6 +80,7 @@ export type CompanyCountAggregateOutputType = {
   taxNumber: number
   shortDescription: number
   description: number
+  reasonRejected: number
   verificationStatus: number
   createdAt: number
   updatedAt: number
@@ -107,6 +110,7 @@ export type CompanyMinAggregateInputType = {
   taxNumber?: true
   shortDescription?: true
   description?: true
+  reasonRejected?: true
   verificationStatus?: true
   createdAt?: true
   updatedAt?: true
@@ -122,6 +126,7 @@ export type CompanyMaxAggregateInputType = {
   taxNumber?: true
   shortDescription?: true
   description?: true
+  reasonRejected?: true
   verificationStatus?: true
   createdAt?: true
   updatedAt?: true
@@ -137,6 +142,7 @@ export type CompanyCountAggregateInputType = {
   taxNumber?: true
   shortDescription?: true
   description?: true
+  reasonRejected?: true
   verificationStatus?: true
   createdAt?: true
   updatedAt?: true
@@ -239,6 +245,7 @@ export type CompanyGroupByOutputType = {
   taxNumber: string
   shortDescription: string | null
   description: string | null
+  reasonRejected: string | null
   verificationStatus: $Enums.VerificationStatus
   createdAt: Date
   updatedAt: Date
@@ -277,6 +284,7 @@ export type CompanyWhereInput = {
   taxNumber?: Prisma.StringFilter<"Company"> | string
   shortDescription?: Prisma.StringNullableFilter<"Company"> | string | null
   description?: Prisma.StringNullableFilter<"Company"> | string | null
+  reasonRejected?: Prisma.StringNullableFilter<"Company"> | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFilter<"Company"> | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Company"> | Date | string
@@ -299,6 +307,7 @@ export type CompanyOrderByWithRelationInput = {
   taxNumber?: Prisma.SortOrder
   shortDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  reasonRejected?: Prisma.SortOrderInput | Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -325,6 +334,7 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   website?: Prisma.StringNullableFilter<"Company"> | string | null
   shortDescription?: Prisma.StringNullableFilter<"Company"> | string | null
   description?: Prisma.StringNullableFilter<"Company"> | string | null
+  reasonRejected?: Prisma.StringNullableFilter<"Company"> | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFilter<"Company"> | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Company"> | Date | string
@@ -347,6 +357,7 @@ export type CompanyOrderByWithAggregationInput = {
   taxNumber?: Prisma.SortOrder
   shortDescription?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  reasonRejected?: Prisma.SortOrderInput | Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -370,6 +381,7 @@ export type CompanyScalarWhereWithAggregatesInput = {
   taxNumber?: Prisma.StringWithAggregatesFilter<"Company"> | string
   shortDescription?: Prisma.StringNullableWithAggregatesFilter<"Company"> | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"Company"> | string | null
+  reasonRejected?: Prisma.StringNullableWithAggregatesFilter<"Company"> | string | null
   verificationStatus?: Prisma.EnumVerificationStatusWithAggregatesFilter<"Company"> | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Company"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Company"> | Date | string
@@ -382,6 +394,7 @@ export type CompanyCreateInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -404,6 +417,7 @@ export type CompanyUncheckedCreateInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -421,6 +435,7 @@ export type CompanyUpdateInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -443,6 +458,7 @@ export type CompanyUncheckedUpdateInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -463,6 +479,7 @@ export type CompanyCreateManyInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -475,6 +492,7 @@ export type CompanyUpdateManyMutationInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -490,6 +508,7 @@ export type CompanyUncheckedUpdateManyInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -526,6 +545,7 @@ export type CompanyCountOrderByAggregateInput = {
   taxNumber?: Prisma.SortOrder
   shortDescription?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  reasonRejected?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -547,6 +567,7 @@ export type CompanyMaxOrderByAggregateInput = {
   taxNumber?: Prisma.SortOrder
   shortDescription?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  reasonRejected?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -562,6 +583,7 @@ export type CompanyMinOrderByAggregateInput = {
   taxNumber?: Prisma.SortOrder
   shortDescription?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  reasonRejected?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -738,6 +760,7 @@ export type CompanyCreateWithoutCandidateSavedsInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -759,6 +782,7 @@ export type CompanyUncheckedCreateWithoutCandidateSavedsInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -791,6 +815,7 @@ export type CompanyUpdateWithoutCandidateSavedsInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -812,6 +837,7 @@ export type CompanyUncheckedUpdateWithoutCandidateSavedsInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -828,6 +854,7 @@ export type CompanyCreateWithoutCompanyAddressesInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -849,6 +876,7 @@ export type CompanyUncheckedCreateWithoutCompanyAddressesInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -881,6 +909,7 @@ export type CompanyUpdateWithoutCompanyAddressesInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -902,6 +931,7 @@ export type CompanyUncheckedUpdateWithoutCompanyAddressesInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -918,6 +948,7 @@ export type CompanyCreateWithoutCompanyDocumentsInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -939,6 +970,7 @@ export type CompanyUncheckedCreateWithoutCompanyDocumentsInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -971,6 +1003,7 @@ export type CompanyUpdateWithoutCompanyDocumentsInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -992,6 +1025,7 @@ export type CompanyUncheckedUpdateWithoutCompanyDocumentsInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1008,6 +1042,7 @@ export type CompanyCreateWithoutScaleInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1028,6 +1063,7 @@ export type CompanyUncheckedCreateWithoutScaleInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1077,6 +1113,7 @@ export type CompanyScalarWhereInput = {
   taxNumber?: Prisma.StringFilter<"Company"> | string
   shortDescription?: Prisma.StringNullableFilter<"Company"> | string | null
   description?: Prisma.StringNullableFilter<"Company"> | string | null
+  reasonRejected?: Prisma.StringNullableFilter<"Company"> | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFilter<"Company"> | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Company"> | Date | string
@@ -1089,6 +1126,7 @@ export type CompanyCreateWithoutEmployerProfilesInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1110,6 +1148,7 @@ export type CompanyUncheckedCreateWithoutEmployerProfilesInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1142,6 +1181,7 @@ export type CompanyUpdateWithoutEmployerProfilesInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1163,6 +1203,7 @@ export type CompanyUncheckedUpdateWithoutEmployerProfilesInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1179,6 +1220,7 @@ export type CompanyCreateWithoutIndustryInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1199,6 +1241,7 @@ export type CompanyUncheckedCreateWithoutIndustryInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1242,6 +1285,7 @@ export type CompanyCreateWithoutJobsInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1263,6 +1307,7 @@ export type CompanyUncheckedCreateWithoutJobsInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1295,6 +1340,7 @@ export type CompanyUpdateWithoutJobsInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1316,6 +1362,7 @@ export type CompanyUncheckedUpdateWithoutJobsInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1334,6 +1381,7 @@ export type CompanyCreateManyScaleInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1346,6 +1394,7 @@ export type CompanyUpdateWithoutScaleInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1366,6 +1415,7 @@ export type CompanyUncheckedUpdateWithoutScaleInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1385,6 +1435,7 @@ export type CompanyUncheckedUpdateManyWithoutScaleInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1399,6 +1450,7 @@ export type CompanyCreateManyIndustryInput = {
   taxNumber: string
   shortDescription?: string | null
   description?: string | null
+  reasonRejected?: string | null
   verificationStatus?: $Enums.VerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1411,6 +1463,7 @@ export type CompanyUpdateWithoutIndustryInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1431,6 +1484,7 @@ export type CompanyUncheckedUpdateWithoutIndustryInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1450,6 +1504,7 @@ export type CompanyUncheckedUpdateManyWithoutIndustryInput = {
   taxNumber?: Prisma.StringFieldUpdateOperationsInput | string
   shortDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonRejected?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1532,6 +1587,7 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   taxNumber?: boolean
   shortDescription?: boolean
   description?: boolean
+  reasonRejected?: boolean
   verificationStatus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1557,12 +1613,13 @@ export type CompanySelectScalar = {
   taxNumber?: boolean
   shortDescription?: boolean
   description?: boolean
+  reasonRejected?: boolean
   verificationStatus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "industryId" | "scaleId" | "name" | "logo" | "website" | "taxNumber" | "shortDescription" | "description" | "verificationStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["company"]>
+export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "industryId" | "scaleId" | "name" | "logo" | "website" | "taxNumber" | "shortDescription" | "description" | "reasonRejected" | "verificationStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["company"]>
 export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   industry?: boolean | Prisma.Company$industryArgs<ExtArgs>
   scale?: boolean | Prisma.Company$scaleArgs<ExtArgs>
@@ -1595,6 +1652,7 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     taxNumber: string
     shortDescription: string | null
     description: string | null
+    reasonRejected: string | null
     verificationStatus: $Enums.VerificationStatus
     createdAt: Date
     updatedAt: Date
@@ -1983,6 +2041,7 @@ export interface CompanyFieldRefs {
   readonly taxNumber: Prisma.FieldRef<"Company", 'String'>
   readonly shortDescription: Prisma.FieldRef<"Company", 'String'>
   readonly description: Prisma.FieldRef<"Company", 'String'>
+  readonly reasonRejected: Prisma.FieldRef<"Company", 'String'>
   readonly verificationStatus: Prisma.FieldRef<"Company", 'VerificationStatus'>
   readonly createdAt: Prisma.FieldRef<"Company", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Company", 'DateTime'>

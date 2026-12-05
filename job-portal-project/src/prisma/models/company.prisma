@@ -1,6 +1,7 @@
 enum VerificationStatus {
     PENDING
     APPROVE
+    REJECTED
 }
 
 model Company {
@@ -15,6 +16,7 @@ model Company {
     taxNumber          String             @unique @db.VarChar(100)
     shortDescription   String?            @db.Text()
     description        String?            @db.Text()
+    reasonRejected     String?            @db.Text()
     verificationStatus VerificationStatus @default(PENDING)
     createdAt          DateTime           @default(now()) @db.Timestamp()
     updatedAt          DateTime           @default(now()) @updatedAt @db.Timestamp()

@@ -6,6 +6,8 @@ import { jobApplyController } from "../../controllers/employer/job-apply.control
 import { updateApplyJobStatusSchema } from "../../validators/employer/apply-job.validator";
 import { candidateController } from "../../controllers/employer/candidate.controller";
 import { candidateSavedController } from "../../controllers/employer/candidate-saved.controller";
+import { jobApproveController } from "../../controllers/employer/job-approve.controller";
+import { jobApproveUpdateSchema } from "../../validators/employer/job-approve.validator";
 
 const router = express.Router();
 
@@ -29,6 +31,10 @@ router.get('/candidate/:id', candidateController.find);
 router.get('/candidate/saved', candidateSavedController.findAllSaved);
 router.post('/candidate/:candidateId/saved', candidateSavedController.saved);
 router.delete('/candidate/:candidateId/saved', candidateSavedController.unsaved);
+
+//JOB APPROVE
+router.get('/jobs/:jobId/approve-logs', jobApproveController.findByJob);
+router.patch('/jobs/approve-logs/:logId', validate(jobApproveUpdateSchema), jobApproveController.update)
 
 
 export default router;

@@ -11,7 +11,8 @@
 
 export const VerificationStatus = {
   PENDING: 'PENDING',
-  APPROVE: 'APPROVE'
+  APPROVE: 'APPROVE',
+  REJECTED: 'REJECTED'
 } as const
 
 export type VerificationStatus = (typeof VerificationStatus)[keyof typeof VerificationStatus]
@@ -68,7 +69,8 @@ export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
 export const UserStatus = {
   ACTIVE: 'ACTIVE',
-  INACTIVE: 'INACTIVE'
+  INACTIVE: 'INACTIVE',
+  BLOCKED: 'BLOCKED'
 } as const
 
 export type UserStatus = (typeof UserStatus)[keyof typeof UserStatus]

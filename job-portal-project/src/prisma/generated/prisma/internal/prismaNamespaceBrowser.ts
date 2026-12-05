@@ -215,6 +215,7 @@ export const CompanyScalarFieldEnum = {
   taxNumber: 'taxNumber',
   shortDescription: 'shortDescription',
   description: 'description',
+  reasonRejected: 'reasonRejected',
   verificationStatus: 'verificationStatus',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -230,6 +231,7 @@ export const EmployerProfileScalarFieldEnum = {
   isOwner: 'isOwner',
   position: 'position',
   bio: 'bio',
+  phone: 'phone',
   verificationStatus: 'verificationStatus',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -523,7 +525,8 @@ export const CompanyOrderByRelevanceFieldEnum = {
   website: 'website',
   taxNumber: 'taxNumber',
   shortDescription: 'shortDescription',
-  description: 'description'
+  description: 'description',
+  reasonRejected: 'reasonRejected'
 } as const
 
 export type CompanyOrderByRelevanceFieldEnum = (typeof CompanyOrderByRelevanceFieldEnum)[keyof typeof CompanyOrderByRelevanceFieldEnum]
@@ -531,7 +534,8 @@ export type CompanyOrderByRelevanceFieldEnum = (typeof CompanyOrderByRelevanceFi
 
 export const EmployerProfileOrderByRelevanceFieldEnum = {
   position: 'position',
-  bio: 'bio'
+  bio: 'bio',
+  phone: 'phone'
 } as const
 
 export type EmployerProfileOrderByRelevanceFieldEnum = (typeof EmployerProfileOrderByRelevanceFieldEnum)[keyof typeof EmployerProfileOrderByRelevanceFieldEnum]

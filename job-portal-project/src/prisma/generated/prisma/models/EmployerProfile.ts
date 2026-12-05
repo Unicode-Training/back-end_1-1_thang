@@ -45,6 +45,7 @@ export type EmployerProfileMinAggregateOutputType = {
   isOwner: boolean | null
   position: string | null
   bio: string | null
+  phone: string | null
   verificationStatus: $Enums.EmployerVerificationStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -57,6 +58,7 @@ export type EmployerProfileMaxAggregateOutputType = {
   isOwner: boolean | null
   position: string | null
   bio: string | null
+  phone: string | null
   verificationStatus: $Enums.EmployerVerificationStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -69,6 +71,7 @@ export type EmployerProfileCountAggregateOutputType = {
   isOwner: number
   position: number
   bio: number
+  phone: number
   verificationStatus: number
   createdAt: number
   updatedAt: number
@@ -95,6 +98,7 @@ export type EmployerProfileMinAggregateInputType = {
   isOwner?: true
   position?: true
   bio?: true
+  phone?: true
   verificationStatus?: true
   createdAt?: true
   updatedAt?: true
@@ -107,6 +111,7 @@ export type EmployerProfileMaxAggregateInputType = {
   isOwner?: true
   position?: true
   bio?: true
+  phone?: true
   verificationStatus?: true
   createdAt?: true
   updatedAt?: true
@@ -119,6 +124,7 @@ export type EmployerProfileCountAggregateInputType = {
   isOwner?: true
   position?: true
   bio?: true
+  phone?: true
   verificationStatus?: true
   createdAt?: true
   updatedAt?: true
@@ -218,6 +224,7 @@ export type EmployerProfileGroupByOutputType = {
   isOwner: boolean
   position: string | null
   bio: string | null
+  phone: string | null
   verificationStatus: $Enums.EmployerVerificationStatus
   createdAt: Date
   updatedAt: Date
@@ -253,6 +260,7 @@ export type EmployerProfileWhereInput = {
   isOwner?: Prisma.BoolFilter<"EmployerProfile"> | boolean
   position?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
   bio?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
+  phone?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusFilter<"EmployerProfile"> | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeFilter<"EmployerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EmployerProfile"> | Date | string
@@ -267,6 +275,7 @@ export type EmployerProfileOrderByWithRelationInput = {
   isOwner?: Prisma.SortOrder
   position?: Prisma.SortOrderInput | Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -285,6 +294,7 @@ export type EmployerProfileWhereUniqueInput = Prisma.AtLeast<{
   isOwner?: Prisma.BoolFilter<"EmployerProfile"> | boolean
   position?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
   bio?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
+  phone?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusFilter<"EmployerProfile"> | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeFilter<"EmployerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EmployerProfile"> | Date | string
@@ -299,6 +309,7 @@ export type EmployerProfileOrderByWithAggregationInput = {
   isOwner?: Prisma.SortOrder
   position?: Prisma.SortOrderInput | Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -319,6 +330,7 @@ export type EmployerProfileScalarWhereWithAggregatesInput = {
   isOwner?: Prisma.BoolWithAggregatesFilter<"EmployerProfile"> | boolean
   position?: Prisma.StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
   bio?: Prisma.StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
+  phone?: Prisma.StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusWithAggregatesFilter<"EmployerProfile"> | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"EmployerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"EmployerProfile"> | Date | string
@@ -328,6 +340,7 @@ export type EmployerProfileCreateInput = {
   isOwner?: boolean
   position?: string | null
   bio?: string | null
+  phone?: string | null
   verificationStatus?: $Enums.EmployerVerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -342,6 +355,7 @@ export type EmployerProfileUncheckedCreateInput = {
   isOwner?: boolean
   position?: string | null
   bio?: string | null
+  phone?: string | null
   verificationStatus?: $Enums.EmployerVerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -351,6 +365,7 @@ export type EmployerProfileUpdateInput = {
   isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusFieldUpdateOperationsInput | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -365,6 +380,7 @@ export type EmployerProfileUncheckedUpdateInput = {
   isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusFieldUpdateOperationsInput | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -377,6 +393,7 @@ export type EmployerProfileCreateManyInput = {
   isOwner?: boolean
   position?: string | null
   bio?: string | null
+  phone?: string | null
   verificationStatus?: $Enums.EmployerVerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -386,6 +403,7 @@ export type EmployerProfileUpdateManyMutationInput = {
   isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusFieldUpdateOperationsInput | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -398,6 +416,7 @@ export type EmployerProfileUncheckedUpdateManyInput = {
   isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusFieldUpdateOperationsInput | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -426,6 +445,7 @@ export type EmployerProfileCountOrderByAggregateInput = {
   isOwner?: Prisma.SortOrder
   position?: Prisma.SortOrder
   bio?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -444,6 +464,7 @@ export type EmployerProfileMaxOrderByAggregateInput = {
   isOwner?: Prisma.SortOrder
   position?: Prisma.SortOrder
   bio?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -456,6 +477,7 @@ export type EmployerProfileMinOrderByAggregateInput = {
   isOwner?: Prisma.SortOrder
   position?: Prisma.SortOrder
   bio?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -554,6 +576,7 @@ export type EmployerProfileCreateWithoutCompanyInput = {
   isOwner?: boolean
   position?: string | null
   bio?: string | null
+  phone?: string | null
   verificationStatus?: $Enums.EmployerVerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -566,6 +589,7 @@ export type EmployerProfileUncheckedCreateWithoutCompanyInput = {
   isOwner?: boolean
   position?: string | null
   bio?: string | null
+  phone?: string | null
   verificationStatus?: $Enums.EmployerVerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -607,6 +631,7 @@ export type EmployerProfileScalarWhereInput = {
   isOwner?: Prisma.BoolFilter<"EmployerProfile"> | boolean
   position?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
   bio?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
+  phone?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusFilter<"EmployerProfile"> | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeFilter<"EmployerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EmployerProfile"> | Date | string
@@ -616,6 +641,7 @@ export type EmployerProfileCreateWithoutUserInput = {
   isOwner?: boolean
   position?: string | null
   bio?: string | null
+  phone?: string | null
   verificationStatus?: $Enums.EmployerVerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -628,6 +654,7 @@ export type EmployerProfileUncheckedCreateWithoutUserInput = {
   isOwner?: boolean
   position?: string | null
   bio?: string | null
+  phone?: string | null
   verificationStatus?: $Enums.EmployerVerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -653,6 +680,7 @@ export type EmployerProfileUpdateWithoutUserInput = {
   isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusFieldUpdateOperationsInput | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -665,6 +693,7 @@ export type EmployerProfileUncheckedUpdateWithoutUserInput = {
   isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusFieldUpdateOperationsInput | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -676,6 +705,7 @@ export type EmployerProfileCreateManyCompanyInput = {
   isOwner?: boolean
   position?: string | null
   bio?: string | null
+  phone?: string | null
   verificationStatus?: $Enums.EmployerVerificationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -685,6 +715,7 @@ export type EmployerProfileUpdateWithoutCompanyInput = {
   isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusFieldUpdateOperationsInput | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -697,6 +728,7 @@ export type EmployerProfileUncheckedUpdateWithoutCompanyInput = {
   isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusFieldUpdateOperationsInput | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -708,6 +740,7 @@ export type EmployerProfileUncheckedUpdateManyWithoutCompanyInput = {
   isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumEmployerVerificationStatusFieldUpdateOperationsInput | $Enums.EmployerVerificationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -722,6 +755,7 @@ export type EmployerProfileSelect<ExtArgs extends runtime.Types.Extensions.Inter
   isOwner?: boolean
   position?: boolean
   bio?: boolean
+  phone?: boolean
   verificationStatus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -738,12 +772,13 @@ export type EmployerProfileSelectScalar = {
   isOwner?: boolean
   position?: boolean
   bio?: boolean
+  phone?: boolean
   verificationStatus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EmployerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "companyId" | "isOwner" | "position" | "bio" | "verificationStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["employerProfile"]>
+export type EmployerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "companyId" | "isOwner" | "position" | "bio" | "phone" | "verificationStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["employerProfile"]>
 export type EmployerProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -762,6 +797,7 @@ export type $EmployerProfilePayload<ExtArgs extends runtime.Types.Extensions.Int
     isOwner: boolean
     position: string | null
     bio: string | null
+    phone: string | null
     verificationStatus: $Enums.EmployerVerificationStatus
     createdAt: Date
     updatedAt: Date
@@ -1142,6 +1178,7 @@ export interface EmployerProfileFieldRefs {
   readonly isOwner: Prisma.FieldRef<"EmployerProfile", 'Boolean'>
   readonly position: Prisma.FieldRef<"EmployerProfile", 'String'>
   readonly bio: Prisma.FieldRef<"EmployerProfile", 'String'>
+  readonly phone: Prisma.FieldRef<"EmployerProfile", 'String'>
   readonly verificationStatus: Prisma.FieldRef<"EmployerProfile", 'EmployerVerificationStatus'>
   readonly createdAt: Prisma.FieldRef<"EmployerProfile", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"EmployerProfile", 'DateTime'>

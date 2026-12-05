@@ -12,6 +12,7 @@ model EmployerProfile {
     isOwner            Boolean                    @default(false)
     position           String?                    @db.VarChar(100)
     bio                String?                    @db.Text
+    phone              String?                    @db.VarChar(15)
     verificationStatus EmployerVerificationStatus @default(PENDING)
     createdAt          DateTime                   @default(now()) @db.Timestamp()
     updatedAt          DateTime                   @default(now()) @updatedAt @db.Timestamp()
