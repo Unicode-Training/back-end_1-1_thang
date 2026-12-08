@@ -145,6 +145,11 @@ export type Job = Prisma.JobModel
  */
 export type Level = Prisma.LevelModel
 /**
+ * Model Logging
+ * 
+ */
+export type Logging = Prisma.LoggingModel
+/**
  * Model Province
  * 
  */

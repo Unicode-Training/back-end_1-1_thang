@@ -12,7 +12,8 @@
 export const VerificationStatus = {
   PENDING: 'PENDING',
   APPROVE: 'APPROVE',
-  REJECTED: 'REJECTED'
+  REJECTED: 'REJECTED',
+  BLOCKED: 'BLOCKED'
 } as const
 
 export type VerificationStatus = (typeof VerificationStatus)[keyof typeof VerificationStatus]
@@ -56,6 +57,25 @@ export const JobVerificationStatus = {
 } as const
 
 export type JobVerificationStatus = (typeof JobVerificationStatus)[keyof typeof JobVerificationStatus]
+
+
+export const LogLevel = {
+  INFO: 'INFO',
+  WARNING: 'WARNING',
+  ERROR: 'ERROR'
+} as const
+
+export type LogLevel = (typeof LogLevel)[keyof typeof LogLevel]
+
+
+export const LogService = {
+  EMPOYER: 'EMPOYER',
+  CANDIDATE: 'CANDIDATE',
+  SYSTEM: 'SYSTEM',
+  ADMIN: 'ADMIN'
+} as const
+
+export type LogService = (typeof LogService)[keyof typeof LogService]
 
 
 export const UserRole = {

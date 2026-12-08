@@ -1,0 +1,24 @@
+enum LogLevel {
+    INFO
+    WARNING
+    ERROR
+}
+
+enum LogService {
+    EMPOYER
+    CANDIDATE
+    SYSTEM
+    ADMIN
+}
+
+model Logging {
+    id        Int        @id @default(autoincrement())
+    level     LogLevel
+    service   LogService
+    message   String     @db.Text
+    stack     String?    @db.Text()
+    createdAt DateTime   @default(now()) @db.Timestamp()
+    updatedAt DateTime   @default(now()) @updatedAt @db.Timestamp()
+
+    @@map("logging")
+}

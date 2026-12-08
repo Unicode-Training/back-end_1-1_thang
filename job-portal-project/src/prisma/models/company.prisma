@@ -2,6 +2,7 @@ enum VerificationStatus {
     PENDING
     APPROVE
     REJECTED
+    BLOCKED
 }
 
 model Company {
@@ -17,6 +18,7 @@ model Company {
     shortDescription   String?            @db.Text()
     description        String?            @db.Text()
     reasonRejected     String?            @db.Text()
+    reasonBlocked      String?            @db.Text()
     verificationStatus VerificationStatus @default(PENDING)
     createdAt          DateTime           @default(now()) @db.Timestamp()
     updatedAt          DateTime           @default(now()) @updatedAt @db.Timestamp()

@@ -2,6 +2,7 @@ import HttpException from "../../exceptions/http.exception";
 import { prisma } from "../../libs/prisma"
 import { UserRole } from "../../prisma/generated/prisma/enums";
 import { AdminUserQuery } from "../../types/user.type";
+import { loggingService } from "../logging.service";
 
 export const userService = {
     async findAll(query: AdminUserQuery) {
@@ -123,8 +124,8 @@ export const userService = {
         };
     },
 
-    approve(id: number) {
-        return prisma.user.update({
+    async approve(id: number) {
+        const data = await prisma.user.update({
             omit: {
                 password: true
             },
@@ -137,11 +138,13 @@ export const userService = {
             data: {
                 status: "ACTIVE"
             }
-        })
+        });
+        await loggingService.log("ADMIN", "INFO", `Admin đã duyệt user: ${data.email}, role: ${data.role}`);
+        return data;
     },
 
-    block(id: number) {
-        return prisma.user.update({
+    async block(id: number) {
+        const data = await prisma.user.update({
             omit: {
                 password: true
             },
@@ -154,11 +157,14 @@ export const userService = {
             data: {
                 status: "BLOCKED"
             }
-        })
+        });
+        await loggingService.log("ADMIN", "INFO", `Admin đã khóa user: ${data.email}, role: ${data.role}`);
+        return data
     },
 
-    unblock(id: number) {
-        return prisma.user.update({
+    async unblock(id: number) {
+
+        const data = await prisma.user.update({
             omit: {
                 password: true
             },
@@ -171,7 +177,9 @@ export const userService = {
             data: {
                 status: "ACTIVE"
             }
-        })
+        });
+        await loggingService.log("ADMIN", "INFO", `Admin đã mở khóa user: ${data.email}, role: ${data.role}`);
+        return data;
     },
 
     async staffEmployer(id: number) {

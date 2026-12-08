@@ -98,5 +98,24 @@ export const companyService = {
                 reasonRejected: reason
             }
         })
+    },
+
+    block(id: number, reason: string) {
+        return prisma.company.update({
+            where: { id },
+            data: {
+                verificationStatus: "BLOCKED",
+                reasonBlocked: reason
+            }
+        })
+    },
+
+    unblock(id: number) {
+        return prisma.company.update({
+            where: { id },
+            data: {
+                verificationStatus: "APPROVE",
+            }
+        })
     }
 }

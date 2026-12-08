@@ -72,6 +72,7 @@ export const ModelName = {
   JobSkill: 'JobSkill',
   Job: 'Job',
   Level: 'Level',
+  Logging: 'Logging',
   Province: 'Province',
   Salary: 'Salary',
   Skill: 'Skill',
@@ -216,6 +217,7 @@ export const CompanyScalarFieldEnum = {
   shortDescription: 'shortDescription',
   description: 'description',
   reasonRejected: 'reasonRejected',
+  reasonBlocked: 'reasonBlocked',
   verificationStatus: 'verificationStatus',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -381,6 +383,19 @@ export const LevelScalarFieldEnum = {
 export type LevelScalarFieldEnum = (typeof LevelScalarFieldEnum)[keyof typeof LevelScalarFieldEnum]
 
 
+export const LoggingScalarFieldEnum = {
+  id: 'id',
+  level: 'level',
+  service: 'service',
+  message: 'message',
+  stack: 'stack',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LoggingScalarFieldEnum = (typeof LoggingScalarFieldEnum)[keyof typeof LoggingScalarFieldEnum]
+
+
 export const ProvinceScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -526,7 +541,8 @@ export const CompanyOrderByRelevanceFieldEnum = {
   taxNumber: 'taxNumber',
   shortDescription: 'shortDescription',
   description: 'description',
-  reasonRejected: 'reasonRejected'
+  reasonRejected: 'reasonRejected',
+  reasonBlocked: 'reasonBlocked'
 } as const
 
 export type CompanyOrderByRelevanceFieldEnum = (typeof CompanyOrderByRelevanceFieldEnum)[keyof typeof CompanyOrderByRelevanceFieldEnum]
@@ -596,6 +612,14 @@ export const LevelOrderByRelevanceFieldEnum = {
 } as const
 
 export type LevelOrderByRelevanceFieldEnum = (typeof LevelOrderByRelevanceFieldEnum)[keyof typeof LevelOrderByRelevanceFieldEnum]
+
+
+export const LoggingOrderByRelevanceFieldEnum = {
+  message: 'message',
+  stack: 'stack'
+} as const
+
+export type LoggingOrderByRelevanceFieldEnum = (typeof LoggingOrderByRelevanceFieldEnum)[keyof typeof LoggingOrderByRelevanceFieldEnum]
 
 
 export const ProvinceOrderByRelevanceFieldEnum = {

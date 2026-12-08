@@ -45,5 +45,27 @@ export const companyController = {
             success: true,
             message: "Rejected company success",
         })
-    }
+    },
+
+    async block(req: Request, res: Response) {
+        const { id } = req.params;
+        const { reasonBlocked } = req.body;
+        const data = await companyService.block(+id!, reasonBlocked);
+        return res.json({
+            data,
+            success: true,
+            message: "Blocked company success",
+        })
+    },
+
+    async unblock(req: Request, res: Response) {
+        const { id } = req.params;
+        const data = await companyService.unblock(+id!);
+        return res.json({
+            data,
+            success: true,
+            message: "Unblocked company success",
+        })
+    },
+
 }

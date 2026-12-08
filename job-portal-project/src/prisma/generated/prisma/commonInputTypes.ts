@@ -287,6 +287,40 @@ export type EnumJobVerificationStatusWithAggregatesFilter<$PrismaModel = never> 
   _max?: Prisma.NestedEnumJobVerificationStatusFilter<$PrismaModel>
 }
 
+export type EnumLogLevelFilter<$PrismaModel = never> = {
+  equals?: $Enums.LogLevel | Prisma.EnumLogLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.LogLevel[]
+  notIn?: $Enums.LogLevel[]
+  not?: Prisma.NestedEnumLogLevelFilter<$PrismaModel> | $Enums.LogLevel
+}
+
+export type EnumLogServiceFilter<$PrismaModel = never> = {
+  equals?: $Enums.LogService | Prisma.EnumLogServiceFieldRefInput<$PrismaModel>
+  in?: $Enums.LogService[]
+  notIn?: $Enums.LogService[]
+  not?: Prisma.NestedEnumLogServiceFilter<$PrismaModel> | $Enums.LogService
+}
+
+export type EnumLogLevelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LogLevel | Prisma.EnumLogLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.LogLevel[]
+  notIn?: $Enums.LogLevel[]
+  not?: Prisma.NestedEnumLogLevelWithAggregatesFilter<$PrismaModel> | $Enums.LogLevel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLogLevelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLogLevelFilter<$PrismaModel>
+}
+
+export type EnumLogServiceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LogService | Prisma.EnumLogServiceFieldRefInput<$PrismaModel>
+  in?: $Enums.LogService[]
+  notIn?: $Enums.LogService[]
+  not?: Prisma.NestedEnumLogServiceWithAggregatesFilter<$PrismaModel> | $Enums.LogService
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLogServiceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLogServiceFilter<$PrismaModel>
+}
+
 export type EnumUserStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.UserStatus | Prisma.EnumUserStatusFieldRefInput<$PrismaModel>
   in?: $Enums.UserStatus[]
@@ -609,6 +643,40 @@ export type NestedEnumJobVerificationStatusWithAggregatesFilter<$PrismaModel = n
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumJobVerificationStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumJobVerificationStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumLogLevelFilter<$PrismaModel = never> = {
+  equals?: $Enums.LogLevel | Prisma.EnumLogLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.LogLevel[]
+  notIn?: $Enums.LogLevel[]
+  not?: Prisma.NestedEnumLogLevelFilter<$PrismaModel> | $Enums.LogLevel
+}
+
+export type NestedEnumLogServiceFilter<$PrismaModel = never> = {
+  equals?: $Enums.LogService | Prisma.EnumLogServiceFieldRefInput<$PrismaModel>
+  in?: $Enums.LogService[]
+  notIn?: $Enums.LogService[]
+  not?: Prisma.NestedEnumLogServiceFilter<$PrismaModel> | $Enums.LogService
+}
+
+export type NestedEnumLogLevelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LogLevel | Prisma.EnumLogLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.LogLevel[]
+  notIn?: $Enums.LogLevel[]
+  not?: Prisma.NestedEnumLogLevelWithAggregatesFilter<$PrismaModel> | $Enums.LogLevel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLogLevelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLogLevelFilter<$PrismaModel>
+}
+
+export type NestedEnumLogServiceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LogService | Prisma.EnumLogServiceFieldRefInput<$PrismaModel>
+  in?: $Enums.LogService[]
+  notIn?: $Enums.LogService[]
+  not?: Prisma.NestedEnumLogServiceWithAggregatesFilter<$PrismaModel> | $Enums.LogService
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLogServiceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLogServiceFilter<$PrismaModel>
 }
 
 export type NestedEnumUserStatusFilter<$PrismaModel = never> = {

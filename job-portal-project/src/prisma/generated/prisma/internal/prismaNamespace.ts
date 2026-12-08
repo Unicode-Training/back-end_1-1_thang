@@ -418,6 +418,7 @@ export const ModelName = {
   JobSkill: 'JobSkill',
   Job: 'Job',
   Level: 'Level',
+  Logging: 'Logging',
   Province: 'Province',
   Salary: 'Salary',
   Skill: 'Skill',
@@ -439,7 +440,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "candidateExp" | "candidateEducation" | "candidateSaved" | "candidateSkill" | "candidate" | "companyAddress" | "companyDocument" | "companyScale" | "company" | "employerProfile" | "exp" | "industry" | "interest" | "jobApplyStatus" | "jobApply" | "jobApproveLog" | "jobSaved" | "jobInterest" | "jobSkill" | "job" | "level" | "province" | "salary" | "skill" | "user" | "ward" | "work"
+    modelProps: "candidateExp" | "candidateEducation" | "candidateSaved" | "candidateSkill" | "candidate" | "companyAddress" | "companyDocument" | "companyScale" | "company" | "employerProfile" | "exp" | "industry" | "interest" | "jobApplyStatus" | "jobApply" | "jobApproveLog" | "jobSaved" | "jobInterest" | "jobSkill" | "job" | "level" | "logging" | "province" | "salary" | "skill" | "user" | "ward" | "work"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1829,6 +1830,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Logging: {
+      payload: Prisma.$LoggingPayload<ExtArgs>
+      fields: Prisma.LoggingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LoggingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoggingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LoggingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoggingPayload>
+        }
+        findFirst: {
+          args: Prisma.LoggingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoggingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LoggingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoggingPayload>
+        }
+        findMany: {
+          args: Prisma.LoggingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoggingPayload>[]
+        }
+        create: {
+          args: Prisma.LoggingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoggingPayload>
+        }
+        createMany: {
+          args: Prisma.LoggingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.LoggingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoggingPayload>
+        }
+        update: {
+          args: Prisma.LoggingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoggingPayload>
+        }
+        deleteMany: {
+          args: Prisma.LoggingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LoggingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.LoggingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoggingPayload>
+        }
+        aggregate: {
+          args: Prisma.LoggingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLogging>
+        }
+        groupBy: {
+          args: Prisma.LoggingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LoggingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LoggingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LoggingCountAggregateOutputType> | number
+        }
+      }
+    }
     Province: {
       payload: Prisma.$ProvincePayload<ExtArgs>
       fields: Prisma.ProvinceFieldRefs
@@ -2384,6 +2451,7 @@ export const CompanyScalarFieldEnum = {
   shortDescription: 'shortDescription',
   description: 'description',
   reasonRejected: 'reasonRejected',
+  reasonBlocked: 'reasonBlocked',
   verificationStatus: 'verificationStatus',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2549,6 +2617,19 @@ export const LevelScalarFieldEnum = {
 export type LevelScalarFieldEnum = (typeof LevelScalarFieldEnum)[keyof typeof LevelScalarFieldEnum]
 
 
+export const LoggingScalarFieldEnum = {
+  id: 'id',
+  level: 'level',
+  service: 'service',
+  message: 'message',
+  stack: 'stack',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LoggingScalarFieldEnum = (typeof LoggingScalarFieldEnum)[keyof typeof LoggingScalarFieldEnum]
+
+
 export const ProvinceScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -2694,7 +2775,8 @@ export const CompanyOrderByRelevanceFieldEnum = {
   taxNumber: 'taxNumber',
   shortDescription: 'shortDescription',
   description: 'description',
-  reasonRejected: 'reasonRejected'
+  reasonRejected: 'reasonRejected',
+  reasonBlocked: 'reasonBlocked'
 } as const
 
 export type CompanyOrderByRelevanceFieldEnum = (typeof CompanyOrderByRelevanceFieldEnum)[keyof typeof CompanyOrderByRelevanceFieldEnum]
@@ -2764,6 +2846,14 @@ export const LevelOrderByRelevanceFieldEnum = {
 } as const
 
 export type LevelOrderByRelevanceFieldEnum = (typeof LevelOrderByRelevanceFieldEnum)[keyof typeof LevelOrderByRelevanceFieldEnum]
+
+
+export const LoggingOrderByRelevanceFieldEnum = {
+  message: 'message',
+  stack: 'stack'
+} as const
+
+export type LoggingOrderByRelevanceFieldEnum = (typeof LoggingOrderByRelevanceFieldEnum)[keyof typeof LoggingOrderByRelevanceFieldEnum]
 
 
 export const ProvinceOrderByRelevanceFieldEnum = {
@@ -2876,6 +2966,20 @@ export type EnumJobApproveLogStatusFieldRefInput<$PrismaModel> = FieldRefInputTy
  * Reference to a field of type 'JobVerificationStatus'
  */
 export type EnumJobVerificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JobVerificationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'LogLevel'
+ */
+export type EnumLogLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LogLevel'>
+    
+
+
+/**
+ * Reference to a field of type 'LogService'
+ */
+export type EnumLogServiceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LogService'>
     
 
 
@@ -3071,6 +3175,7 @@ export type GlobalOmitConfig = {
   jobSkill?: Prisma.JobSkillOmit
   job?: Prisma.JobOmit
   level?: Prisma.LevelOmit
+  logging?: Prisma.LoggingOmit
   province?: Prisma.ProvinceOmit
   salary?: Prisma.SalaryOmit
   skill?: Prisma.SkillOmit
