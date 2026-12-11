@@ -1,6 +1,7 @@
 model Salary {
     id        Int      @id @default(autoincrement())
     name      String   @db.VarChar(100)
+    value     Int?
     status    Boolean  @default(false)
     position  Int      @default(1)
     createdAt DateTime @default(now()) @db.Timestamp()

@@ -3,7 +3,7 @@ import { jobApplyService } from "../../services/employer/job-apply.service";
 
 export const jobApplyController = {
     async findAll(req: Request, res: Response) {
-        const data = await jobApplyService.findAll();
+        const data = await jobApplyService.findAll(req.companyId!);
         return res.json({
             success: true,
             data,
@@ -13,7 +13,7 @@ export const jobApplyController = {
 
     async find(req: Request, res: Response) {
         const { id } = req.params;
-        const data = await jobApplyService.find(+id!);
+        const data = await jobApplyService.find(+id!, req.companyId!);
         return res.json({
             data,
             success: true,
@@ -25,7 +25,7 @@ export const jobApplyController = {
 
         const { id } = req.params;
 
-        const data = await jobApplyService.updateApplyStatus(+id!, req.body);
+        const data = await jobApplyService.updateApplyStatus(+id!, req.body, req.companyId!);
 
         return res.json({
             data,

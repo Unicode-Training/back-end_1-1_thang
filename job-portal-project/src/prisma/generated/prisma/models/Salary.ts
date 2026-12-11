@@ -28,17 +28,20 @@ export type AggregateSalary = {
 
 export type SalaryAvgAggregateOutputType = {
   id: number | null
+  value: number | null
   position: number | null
 }
 
 export type SalarySumAggregateOutputType = {
   id: number | null
+  value: number | null
   position: number | null
 }
 
 export type SalaryMinAggregateOutputType = {
   id: number | null
   name: string | null
+  value: number | null
   status: boolean | null
   position: number | null
   createdAt: Date | null
@@ -48,6 +51,7 @@ export type SalaryMinAggregateOutputType = {
 export type SalaryMaxAggregateOutputType = {
   id: number | null
   name: string | null
+  value: number | null
   status: boolean | null
   position: number | null
   createdAt: Date | null
@@ -57,6 +61,7 @@ export type SalaryMaxAggregateOutputType = {
 export type SalaryCountAggregateOutputType = {
   id: number
   name: number
+  value: number
   status: number
   position: number
   createdAt: number
@@ -67,17 +72,20 @@ export type SalaryCountAggregateOutputType = {
 
 export type SalaryAvgAggregateInputType = {
   id?: true
+  value?: true
   position?: true
 }
 
 export type SalarySumAggregateInputType = {
   id?: true
+  value?: true
   position?: true
 }
 
 export type SalaryMinAggregateInputType = {
   id?: true
   name?: true
+  value?: true
   status?: true
   position?: true
   createdAt?: true
@@ -87,6 +95,7 @@ export type SalaryMinAggregateInputType = {
 export type SalaryMaxAggregateInputType = {
   id?: true
   name?: true
+  value?: true
   status?: true
   position?: true
   createdAt?: true
@@ -96,6 +105,7 @@ export type SalaryMaxAggregateInputType = {
 export type SalaryCountAggregateInputType = {
   id?: true
   name?: true
+  value?: true
   status?: true
   position?: true
   createdAt?: true
@@ -192,6 +202,7 @@ export type SalaryGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 export type SalaryGroupByOutputType = {
   id: number
   name: string
+  value: number | null
   status: boolean
   position: number
   createdAt: Date
@@ -224,6 +235,7 @@ export type SalaryWhereInput = {
   NOT?: Prisma.SalaryWhereInput | Prisma.SalaryWhereInput[]
   id?: Prisma.IntFilter<"Salary"> | number
   name?: Prisma.StringFilter<"Salary"> | string
+  value?: Prisma.IntNullableFilter<"Salary"> | number | null
   status?: Prisma.BoolFilter<"Salary"> | boolean
   position?: Prisma.IntFilter<"Salary"> | number
   createdAt?: Prisma.DateTimeFilter<"Salary"> | Date | string
@@ -234,6 +246,7 @@ export type SalaryWhereInput = {
 export type SalaryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  value?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -248,6 +261,7 @@ export type SalaryWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SalaryWhereInput[]
   NOT?: Prisma.SalaryWhereInput | Prisma.SalaryWhereInput[]
   name?: Prisma.StringFilter<"Salary"> | string
+  value?: Prisma.IntNullableFilter<"Salary"> | number | null
   status?: Prisma.BoolFilter<"Salary"> | boolean
   position?: Prisma.IntFilter<"Salary"> | number
   createdAt?: Prisma.DateTimeFilter<"Salary"> | Date | string
@@ -258,6 +272,7 @@ export type SalaryWhereUniqueInput = Prisma.AtLeast<{
 export type SalaryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  value?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -275,6 +290,7 @@ export type SalaryScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SalaryScalarWhereWithAggregatesInput | Prisma.SalaryScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Salary"> | number
   name?: Prisma.StringWithAggregatesFilter<"Salary"> | string
+  value?: Prisma.IntNullableWithAggregatesFilter<"Salary"> | number | null
   status?: Prisma.BoolWithAggregatesFilter<"Salary"> | boolean
   position?: Prisma.IntWithAggregatesFilter<"Salary"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Salary"> | Date | string
@@ -283,6 +299,7 @@ export type SalaryScalarWhereWithAggregatesInput = {
 
 export type SalaryCreateInput = {
   name: string
+  value?: number | null
   status?: boolean
   position?: number
   createdAt?: Date | string
@@ -293,6 +310,7 @@ export type SalaryCreateInput = {
 export type SalaryUncheckedCreateInput = {
   id?: number
   name: string
+  value?: number | null
   status?: boolean
   position?: number
   createdAt?: Date | string
@@ -302,6 +320,7 @@ export type SalaryUncheckedCreateInput = {
 
 export type SalaryUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -312,6 +331,7 @@ export type SalaryUpdateInput = {
 export type SalaryUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -322,6 +342,7 @@ export type SalaryUncheckedUpdateInput = {
 export type SalaryCreateManyInput = {
   id?: number
   name: string
+  value?: number | null
   status?: boolean
   position?: number
   createdAt?: Date | string
@@ -330,6 +351,7 @@ export type SalaryCreateManyInput = {
 
 export type SalaryUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -339,6 +361,7 @@ export type SalaryUpdateManyMutationInput = {
 export type SalaryUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -359,6 +382,7 @@ export type SalaryOrderByRelevanceInput = {
 export type SalaryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  value?: Prisma.SortOrder
   status?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -367,12 +391,14 @@ export type SalaryCountOrderByAggregateInput = {
 
 export type SalaryAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  value?: Prisma.SortOrder
   position?: Prisma.SortOrder
 }
 
 export type SalaryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  value?: Prisma.SortOrder
   status?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -382,6 +408,7 @@ export type SalaryMaxOrderByAggregateInput = {
 export type SalaryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  value?: Prisma.SortOrder
   status?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -390,6 +417,7 @@ export type SalaryMinOrderByAggregateInput = {
 
 export type SalarySumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  value?: Prisma.SortOrder
   position?: Prisma.SortOrder
 }
 
@@ -411,6 +439,7 @@ export type SalaryUpdateOneWithoutJobsNestedInput = {
 
 export type SalaryCreateWithoutJobsInput = {
   name: string
+  value?: number | null
   status?: boolean
   position?: number
   createdAt?: Date | string
@@ -420,6 +449,7 @@ export type SalaryCreateWithoutJobsInput = {
 export type SalaryUncheckedCreateWithoutJobsInput = {
   id?: number
   name: string
+  value?: number | null
   status?: boolean
   position?: number
   createdAt?: Date | string
@@ -444,6 +474,7 @@ export type SalaryUpdateToOneWithWhereWithoutJobsInput = {
 
 export type SalaryUpdateWithoutJobsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -453,6 +484,7 @@ export type SalaryUpdateWithoutJobsInput = {
 export type SalaryUncheckedUpdateWithoutJobsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -493,6 +525,7 @@ export type SalaryCountOutputTypeCountJobsArgs<ExtArgs extends runtime.Types.Ext
 export type SalarySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  value?: boolean
   status?: boolean
   position?: boolean
   createdAt?: boolean
@@ -506,13 +539,14 @@ export type SalarySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type SalarySelectScalar = {
   id?: boolean
   name?: boolean
+  value?: boolean
   status?: boolean
   position?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SalaryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "status" | "position" | "createdAt" | "updatedAt", ExtArgs["result"]["salary"]>
+export type SalaryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "value" | "status" | "position" | "createdAt" | "updatedAt", ExtArgs["result"]["salary"]>
 export type SalaryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   jobs?: boolean | Prisma.Salary$jobsArgs<ExtArgs>
   _count?: boolean | Prisma.SalaryCountOutputTypeDefaultArgs<ExtArgs>
@@ -526,6 +560,7 @@ export type $SalaryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
+    value: number | null
     status: boolean
     position: number
     createdAt: Date
@@ -902,6 +937,7 @@ export interface Prisma__SalaryClient<T, Null = never, ExtArgs extends runtime.T
 export interface SalaryFieldRefs {
   readonly id: Prisma.FieldRef<"Salary", 'Int'>
   readonly name: Prisma.FieldRef<"Salary", 'String'>
+  readonly value: Prisma.FieldRef<"Salary", 'Int'>
   readonly status: Prisma.FieldRef<"Salary", 'Boolean'>
   readonly position: Prisma.FieldRef<"Salary", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Salary", 'DateTime'>

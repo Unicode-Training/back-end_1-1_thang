@@ -1,10 +1,11 @@
 import express from "express";
 import { validate } from "../middlewares/validate.middleware";
-import { loginSchema, registerSchema } from "../validators/auth.validator";
+import { loginSchema, registerSchema, updateProfileSchema } from "../validators/auth.validator";
 import { authController } from "../controllers/auth.controller";
 import { authMiddleware } from "../middlewares/auth.middleware";
 const router = express.Router();
 router.post('/register', validate(registerSchema), authController.register);
 router.post('/login', validate(loginSchema), authController.login);
 router.get('/profile', authMiddleware, authController.profile);
+router.patch('/profile', authMiddleware, validate(updateProfileSchema), authController.updateProfile);
 export default router;

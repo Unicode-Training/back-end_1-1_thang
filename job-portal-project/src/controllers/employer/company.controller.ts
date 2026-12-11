@@ -13,9 +13,7 @@ export const companyController = {
     },
 
     async update(req: Request, res: Response) {
-        const user = req.user;
-        const { id } = req.params;
-        const data = await companyService.update(req.body, user!.id, +id!);
+        const data = await companyService.update(req.body, req.companyId!);
         return res.json({
             data,
             success: true,
@@ -24,9 +22,7 @@ export const companyController = {
     },
 
     async delete(req: Request, res: Response) {
-        const { id } = req.params;
-        const user = req.user;
-        const data = await companyService.delete(+id!, user!.id);
+        const data = await companyService.delete(req.companyId!);
         return res.json({
             data,
             success: true,

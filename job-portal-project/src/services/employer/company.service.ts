@@ -31,15 +31,10 @@ export const companyService = {
 
     },
 
-    async update(companyData: Company, userId: number, id: number) {
+    async update(companyData: Company, companyId: number) {
         return prisma.company.update({
             where: {
-                id,
-                employerProfiles: {
-                    some: {
-                        userId
-                    }
-                }
+                id: companyId
             },
             data: {
                 ...companyData,
@@ -48,15 +43,10 @@ export const companyService = {
         })
     },
 
-    async delete(id: number, userId: number) {
+    async delete(companyId: number) {
         return prisma.company.delete({
             where: {
-                id,
-                employerProfiles: {
-                    some: {
-                        userId
-                    }
-                }
+                id: companyId
             }
         })
     },

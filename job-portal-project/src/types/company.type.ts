@@ -7,3 +7,10 @@ export type AdminCompanyQuery = {
     q: string;
     industryId: number;
 }
+
+export type PublicCompanyQuery = {
+    page: number,
+    limit: number;
+    q: string;
+    industryId: number;
+}

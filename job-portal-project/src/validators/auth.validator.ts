@@ -10,4 +10,9 @@ export const registerSchema = z.object({
 export const loginSchema = z.object({
     email: z.string({ error: "Email is required" }).pipe(z.email('Email invalid')),
     password: z.string({ error: "Password is required" }),
+});
+
+export const updateProfileSchema = z.object({
+    email: z.string({ error: "Email is required" }).pipe(z.email('Email invalid')).optional(),
+    name: z.string({ error: "Name is required" }).optional(),
 })

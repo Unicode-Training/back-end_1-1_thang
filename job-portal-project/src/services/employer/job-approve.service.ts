@@ -15,9 +15,7 @@ export const jobApproveService = {
 
         return profile.companyId;
     },
-    async findByJob(jobId: number, userId: number) {
-
-        const companyId = await this.getCompanyId(userId);
+    async findByJob(jobId: number, companyId: number) {
 
         return prisma.jobApproveLog.findMany({
             where: {
@@ -29,8 +27,7 @@ export const jobApproveService = {
         })
     },
 
-    async update(id: number, data: JobApproveLog, userId: number) {
-        const companyId = await this.getCompanyId(userId);
+    async update(id: number, data: JobApproveLog, companyId: number) {
         return prisma.jobApproveLog.update({
             where: {
                 id,

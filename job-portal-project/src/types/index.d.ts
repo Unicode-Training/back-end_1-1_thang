@@ -1,4 +1,4 @@
-import { User } from "../prisma/generated/prisma/client";
+import { EmployerProfile, User } from "../prisma/generated/prisma/client";
 declare global {
     export namespace Express {
         export interface Request {
@@ -6,6 +6,7 @@ declare global {
             jti?: string;
             expired?: number;
             companyId?: number;
+            employerProfile?: EmployerProfile
         }
     }
 } 

@@ -1,28 +1,64 @@
 import HttpException from "../../exceptions/http.exception";
 import { prisma } from "../../libs/prisma"
-import { JobUpdateData } from "../../types/job.type";
+import { JobQuery, JobUpdateData } from "../../types/job.type";
 
 import { JobCreateData } from "../../validators/employer/job.validator";
-import { companyService } from "./company.service";
 import moment from "moment";
 
 export const jobService = {
-    findAll() {
-        return prisma.job.findMany({
-            orderBy: {
-                createdAt: 'desc'
-            },
-            include: {
-                level: true,
-                exp: true
-            },
+    async findAll(companyId: number, query: JobQuery) {
+        const { q, limit = 10, page = 1 } = query;
+        const where = {
+            companyId,
+            ...(q && {
+                OR: [
+                    {
+                        name: {
+                            contains: q
+                        }
+                    },
+                    {
+                        description: {
+                            contains: q
+                        }
+                    },
+                    {
+                        requirement: {
+                            contains: q
+                        }
+                    }
+                ]
+            })
+        }
+        return Promise.all([
+            prisma.job.findMany({
+                where,
+                take: +limit,
+                skip: (page - 1) * limit,
+                orderBy: {
+                    createdAt: 'desc'
+                },
+                include: {
+                    level: true,
+                    exp: true,
+                    work: true,
+                    _count: {
+                        select: {
+                            jobApplies: true
+                        }
+                    }
+                },
 
-        });
+            }),
+            prisma.job.count({
+                where
+            })
+        ])
     },
 
-    async find(id: number) {
+    async find(id: number, companyId: number) {
         const data = await prisma.job.findUnique({
-            where: { id },
+            where: { id, companyId },
             include: {
                 company: {
                     include: {
@@ -68,13 +104,11 @@ export const jobService = {
 
     async create(data: JobCreateData, companyId: number) {
         const { interests, skills, addressId, expire, ...jobData } = data;
-        const isCompanyVerified = await companyService.isVerified(companyId);
-        if (!isCompanyVerified) {
-            throw new HttpException("Company is unverified", 403);
-        }
+
         return prisma.job.create({
             data: {
                 ...jobData,
+                salaryId: jobData.salaryId!,
                 companyId,
                 addressId: addressId!,
                 jobSkills: {
@@ -92,7 +126,8 @@ export const jobService = {
         })
     },
 
-    async update(data: JobUpdateData, id: number) {
+    async update(data: JobUpdateData, id: number, companyId: number) {
+
         if (!data) {
             throw new HttpException('Body is empty');
         }
@@ -162,7 +197,7 @@ export const jobService = {
             }
 
             const job = await tx.job.update({
-                where: { id },
+                where: { id, companyId },
                 data: {
                     ...jobData,
                     ...(expire ? { expire: new Date(expire) } : {}),
@@ -174,11 +209,12 @@ export const jobService = {
 
     },
 
-    async delete(id: number) {
+    async delete(id: number, companyId: number) {
+
         return prisma.$transaction(async (tx) => {
             await tx.jobSkill.deleteMany({
                 where: {
-                    jobId: id
+                    jobId: id,
                 }
             });
 
@@ -189,7 +225,7 @@ export const jobService = {
             });
 
             const job = await tx.job.delete({
-                where: { id }
+                where: { id, companyId }
             });
 
             return job;

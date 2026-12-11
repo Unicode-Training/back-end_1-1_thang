@@ -16,5 +16,4 @@ router.use(employerMiddleware(false), allEmployerRoute)
 
 router.use(employerMiddleware(true), onlyOwnerRoute);
 
-
 export default router;

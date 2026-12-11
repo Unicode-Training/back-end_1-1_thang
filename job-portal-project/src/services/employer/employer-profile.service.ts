@@ -1,18 +1,17 @@
+import { Request } from "express";
 import { prisma } from "../../libs/prisma"
 import { EmployerProfile } from "../../prisma/generated/prisma/client";
 import { Hash } from "../../utils/hashing";
 import { EmployerProfile as EmployerProfileValidator } from "../../validators/employer/employer-profile.validator";
+import { EmployerProfileUpdateInput, UserUpdateInput } from "../../prisma/generated/prisma/models";
+import { userService } from "../user.service";
+import HttpException from "../../exceptions/http.exception";
 
 export const employerProfileService = {
-    async findAll(userId: number) {
-        //Get company from user login
-        const profile = await prisma.employerProfile.findUnique({
-            where: { userId }
-        });
-
+    async findAll(companyId: number) {
         const data = await prisma.employerProfile.findMany({
             where: {
-                companyId: profile!.companyId!
+                companyId
             },
             include: {
                 user: {
@@ -64,6 +63,16 @@ export const employerProfileService = {
         })
     },
 
+    async verifyProfile(data: EmployerProfile, id: number, companyId: number) {
+        return prisma.employerProfile.update({
+            where: {
+                companyId,
+                id
+            },
+            data
+        })
+    },
+
     async delete(id: number, companyId: number) {
         return prisma.employerProfile.delete({
             where: {
@@ -71,5 +80,48 @@ export const employerProfileService = {
                 companyId
             }
         })
+    },
+
+    async currentProfile(req: Request) {
+        const employer = { ...req.employerProfile };
+        const user = { ...req.user };
+        delete user.id;
+        delete employer.id;
+        return {
+            ...user,
+            ...employer,
+        }
+    },
+
+    async updateCurrentProfile(profileId: number, userId: number, { name, email, ...data }: EmployerProfileUpdateInput & UserUpdateInput) {
+        if (email) {
+            const existing = await userService.existingEmail(email as string, userId);
+            if (existing) {
+                throw new HttpException("Email existing", 409);
+            }
+        }
+        const { user, ...employer } = await prisma.employerProfile.update({
+            where: {
+                id: profileId,
+            },
+            data: {
+                ...data,
+                user: {
+                    update: {
+                        ...(name ? { name } : {}),
+                        ...(email ? { email } : {}),
+                    }
+                }
+            },
+            include: {
+                user: true
+            }
+        });
+
+        return {
+            name: user.name,
+            email: user.email,
+            ...employer
+        }
     }
 }

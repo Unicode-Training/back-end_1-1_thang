@@ -170,4 +170,49 @@ export const candidateService = {
             }
         })
     },
+
+    async statApplyJob(userId: number) {
+        const candidate = await prisma.candidate.findUnique({
+            where: { userId }
+        })
+        const [total, review, interview, selected, rejected] = await Promise.all([
+            prisma.jobApply.count({
+                where: {
+                    candidateId: candidate!.id
+                }
+            }),
+            prisma.jobApply.count({
+                where: {
+                    candidateId: candidate!.id,
+                    status: "REVIEW"
+                }
+            }),
+            prisma.jobApply.count({
+                where: {
+                    candidateId: candidate!.id,
+                    status: "INTERVIEW"
+                }
+            }),
+            prisma.jobApply.count({
+                where: {
+                    candidateId: candidate!.id,
+                    status: "SELECTED"
+                }
+            }),
+            prisma.jobApply.count({
+                where: {
+                    candidateId: candidate!.id,
+                    status: "REJECTED"
+                }
+            })
+        ]);
+
+        return {
+            total,
+            review,
+            interview,
+            selected,
+            rejected
+        }
+    }
 }

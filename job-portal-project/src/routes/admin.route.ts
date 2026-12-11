@@ -28,6 +28,8 @@ import { adminController } from "../controllers/admin/admin.controller";
 import { createAdminSchema, updateAdminSchema } from "../validators/admin/admin.validator";
 import { reportController } from "../controllers/admin/report.controller";
 import { loggingController } from "../controllers/admin/logging.controller";
+import { scaleController } from "../controllers/admin/scale.controller";
+import { createScaleSchema, updateScaleSchema } from "../validators/admin/scale.validator";
 const router = express.Router();
 router.use(authMiddleware);
 router.use(roleMiddleware('ADMIN'));
@@ -88,6 +90,12 @@ router.get('/skills/:id', skillController.find);
 router.patch('/skills/:id', validate(updateSkillSchema), skillController.update);
 router.patch('/skills/:id/status', validate(updateSkillSchema), skillController.updateStatus);
 router.delete('/skills/:id', skillController.delete);
+
+router.get('/scale', scaleController.findAll);
+router.post('/scale', validate(createScaleSchema), scaleController.create);
+router.get('/scale/:id', scaleController.find);
+router.patch('/scale/:id', validate(updateScaleSchema), scaleController.update);
+router.delete('/scale/:id', scaleController.delete);
 
 router.get('/interests', interestController.findAll);
 router.post('/interests', validate(createInterestSchema), interestController.create);

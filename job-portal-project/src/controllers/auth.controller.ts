@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { authService } from "../services/auth.service";
+import { userService } from "../services/user.service";
 
 export const authController = {
     async login(req: Request, res: Response) {
@@ -24,5 +25,15 @@ export const authController = {
             message: "Get profile success",
             success: true
         })
+    },
+
+    async updateProfile(req: Request, res: Response) {
+        const id = req.user?.id;
+        const data = await userService.update(+id!, req.body);
+        return res.json({
+            data,
+            success: true,
+            message: 'Update profile success'
+        });
     }
 }

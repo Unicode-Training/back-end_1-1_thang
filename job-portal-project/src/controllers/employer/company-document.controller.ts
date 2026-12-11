@@ -3,9 +3,7 @@ import { companyDocumentService } from "../../services/employer/company-document
 
 export const companyDocumentController = {
     async findAll(req: Request, res: Response) {
-        const { id } = req.params;
-        const userId = req.user?.id;
-        const data = await companyDocumentService.findAll(+id!, userId!);
+        const data = await companyDocumentService.findAll(req.companyId!);
         return res.json({
             data,
             success: true,
@@ -14,8 +12,8 @@ export const companyDocumentController = {
     },
 
     async create(req: Request, res: Response) {
-        const userId = req.user?.id;
-        const data = await companyDocumentService.create(req.body, userId!);
+
+        const data = await companyDocumentService.create(req.body, req.companyId!);
         return res.status(201).json({
             data,
             success: true,
@@ -25,8 +23,7 @@ export const companyDocumentController = {
 
     async update(req: Request, res: Response) {
         const { id } = req.params;
-        const userId = req.user?.id;
-        const data = await companyDocumentService.update(req.body, +id!, userId!);
+        const data = await companyDocumentService.update(req.body, +id!, req.companyId!);
         return res.json({
             data,
             success: true,
@@ -36,8 +33,7 @@ export const companyDocumentController = {
 
     async delete(req: Request, res: Response) {
         const { id } = req.params;
-        const userId = req.user?.id;
-        const data = await companyDocumentService.delete(+id!, userId!);
+        const data = await companyDocumentService.delete(+id!, req.companyId!);
         return res.json({
             data,
             success: true,

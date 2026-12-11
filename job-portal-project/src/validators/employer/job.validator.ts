@@ -10,8 +10,8 @@ export const createJobSchema = z.object({
     requirement: z.string({ error: "Requirement is string" }),
     interests: z.array(z.number()).min(1),
     skills: z.array(z.number()).min(1),
-    salaryId: z.number({ error: "Salary ID is number" }),
-    expire: z.iso.date(),
+    salaryId: z.number({ error: "Salary ID is number" }).optional(),
+    expire: z.iso.date().optional(),
     workId: z.number({ error: "Work ID is number" })
 });
 

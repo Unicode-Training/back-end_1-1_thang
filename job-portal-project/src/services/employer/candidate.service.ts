@@ -2,12 +2,17 @@ import moment from "moment";
 import { prisma } from "../../libs/prisma"
 import HttpException from "../../exceptions/http.exception";
 import { CandidateQuery } from "../../types/candidate.type";
+import { UserStatus } from "../../prisma/generated/prisma/enums";
 
 export const candidateService = {
     async findAll(query: CandidateQuery) {
         const { limit = 9, page = 1, q = '', provinceId, skillIds } = query;
         const skillIdArray = skillIds?.split(',').filter(val => val).map(val => +val);
         const where = {
+            isLookingJob: true,
+            user: {
+                status: 'ACTIVE' as UserStatus
+            },
             ...(q ? {
                 OR: [
                     {
@@ -101,7 +106,11 @@ export const candidateService = {
 
     async find(id: number) {
         const candidate = await prisma.candidate.findUnique({
-            where: { id },
+            where: {
+                id, isLookingJob: true, user: {
+                    status: "ACTIVE"
+                }
+            },
             include: {
                 user: true,
                 candidateExps: {

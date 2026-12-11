@@ -3,8 +3,7 @@ import { employerProfileService } from "../../services/employer/employer-profile
 
 export const employerProfileController = {
     async findAll(req: Request, res: Response) {
-        const userId = req.user?.id;
-        const data = await employerProfileService.findAll(userId!);
+        const data = await employerProfileService.findAll(req.companyId!);
         return res.json({
             data,
             message: "Get list user success",
@@ -32,6 +31,17 @@ export const employerProfileController = {
         });
     },
 
+    async verifyProfile(req: Request, res: Response) {
+        const companyId = req.companyId;
+        const { id } = req.params;
+        const data = await employerProfileService.verifyProfile(req.body, +id!, companyId!);
+        return res.json({
+            data,
+            success: true,
+            message: "Assign profile success"
+        });
+    },
+
     async delete(req: Request, res: Response) {
         const companyId = req.companyId;
         const { id } = req.params;
@@ -40,6 +50,24 @@ export const employerProfileController = {
             data,
             message: "Delete profile success",
             success: true
+        })
+    },
+
+    async currentProfile(req: Request, res: Response) {
+        const data = await employerProfileService.currentProfile(req);
+        return res.json({
+            data,
+            success: true,
+            message: "Get current employer profile success"
+        });
+    },
+
+    async updateCurrentProfile(req: Request, res: Response) {
+        const data = await employerProfileService.updateCurrentProfile(req.employerProfile!.id, req.user!.id, req.body);
+        return res.json({
+            data,
+            success: true,
+            message: 'Update current profile success'
         })
     }
 }

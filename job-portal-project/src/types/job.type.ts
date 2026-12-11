@@ -14,6 +14,12 @@ export type JobUpdateData = {
     expire: Date;
 }
 
+export type JobQuery = {
+    q: string;
+    page: number;
+    limit: number;
+}
+
 export type JobPublicQuery = {
     page: number;
     limit: number;

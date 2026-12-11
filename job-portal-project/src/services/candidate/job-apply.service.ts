@@ -13,8 +13,16 @@ export const jobApplyService = {
             },
             include: {
                 jobApplies: {
+
                     include: {
                         job: {
+                            omit: {
+                                companyId: true,
+                                levelId: true,
+                                expId: true,
+                                salaryId: true,
+                                workId: true
+                            },
                             include: {
                                 company: {
                                     include: {
@@ -39,9 +47,11 @@ export const jobApplyService = {
         return jobApplies.map(({ job: item, createdAt, status, id }) => {
             const { company, ...job } = item;
             const { companyAddresses, ...companyInfo } = company;
-            const address = job.addressId ? companyAddresses.find(val => val.id === job.addressId) : companyAddresses.find(val => val.isHeadquarter)
+            const address = job.addressId ? companyAddresses.find(val => val.id === job.addressId) : companyAddresses.find(val => val.isHeadquarter);
+            const { id: jobId, ...jobNoId } = job;
             return {
-                ...job,
+                ...jobNoId,
+                jobId,
                 company: companyInfo,
                 address,
                 submittedAt: createdAt,

@@ -4,8 +4,7 @@ import { candidateSavedService } from "../../services/employer/candidate-saved.s
 export const candidateSavedController = {
 
     async findAllSaved(req: Request, res: Response) {
-        const userId = req.user?.id;
-        const data = await candidateSavedService.findAllSaved(userId!);
+        const data = await candidateSavedService.findAllSaved(req.companyId!);
         return res.json({
             success: true,
             data,
@@ -15,8 +14,7 @@ export const candidateSavedController = {
 
     async saved(req: Request, res: Response) {
         const { candidateId } = req.params;
-        const userId = req.user?.id;
-        const data = await candidateSavedService.save(+candidateId!, userId!);
+        const data = await candidateSavedService.save(+candidateId!, req.companyId!);
         return res.json({
             success: true,
             data,
@@ -26,8 +24,7 @@ export const candidateSavedController = {
 
     async unsaved(req: Request, res: Response) {
         const { candidateId } = req.params;
-        const userId = req.user?.id;
-        const data = await candidateSavedService.unsaved(+candidateId!, userId!);
+        const data = await candidateSavedService.unsaved(+candidateId!, req.companyId!);
         return res.json({
             success: true,
             data,

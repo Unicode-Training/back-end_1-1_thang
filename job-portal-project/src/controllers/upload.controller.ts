@@ -30,5 +30,20 @@ export const uploadController = {
                 path: '/storage/cv/' + req.file?.filename
             }
         })
+    },
+
+    async uploadAvatar(req: Request, res: Response) {
+        const { replacePath } = req.body;
+        if (replacePath) {
+            await uploadService.deleteFile(process.cwd() + replacePath);
+        }
+        return res.json({
+            success: true,
+            message: "Upload avatar success",
+            data: {
+                fullUrl: req.protocol + '://' + req.get('host') + '/storage/avatar/' + req.file?.filename,
+                path: '/storage/avatar/' + req.file?.filename
+            }
+        })
     }
 }

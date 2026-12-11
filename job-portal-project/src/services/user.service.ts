@@ -54,5 +54,24 @@ export const userService = {
             throw new HttpException("User not found", 404);
         };
         return data;
+    },
+
+    async update(id: number, data: User) {
+        if (data.email) {
+            const existing = await userService.existingEmail(data.email as string, id);
+            if (existing) {
+                throw new HttpException("Email existing", 409);
+            }
+        }
+
+        return prisma.user.update({
+            where: {
+                id
+            },
+            data,
+            omit: {
+                password: true
+            }
+        })
     }
 }

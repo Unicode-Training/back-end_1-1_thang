@@ -3,7 +3,7 @@ model CandidateSaved {
     candidateId Int
     companyId   Int
     candidate   Candidate @relation(fields: [candidateId], references: [id])
-    company     Company   @relation(fields: [companyId], references: [id])
+    company     Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
     createdAt   DateTime  @default(now()) @db.Timestamp()
     updatedAt   DateTime  @default(now()) @updatedAt @db.Timestamp()
 

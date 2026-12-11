@@ -23,6 +23,7 @@ router.get('/profile/educations', candidateController.findEducations);
 router.post('/profile/educations', validate(createEducationSchema), candidateController.createEducation);
 router.get('/profile/skills', candidateController.findSkill);
 router.post('/profile/skills', validate(createSkillSchema), candidateController.createSkill);
+router.get('/profile/stats', candidateController.statApplyJob);
 
 //APPLY
 router.get('/apply', jobApplyController.findAllApply);
@@ -34,5 +35,6 @@ router.delete('/apply/:id', jobApplyController.cancel);
 router.get('/jobs/saved', jobSavedController.findAllSaved);
 router.post('/jobs/:jobId/saved', jobSavedController.saved);
 router.delete('/jobs/:jobId/saved', jobSavedController.unsaved);
+
 
 export default router;

@@ -8,8 +8,23 @@ import { candidateController } from "../../controllers/employer/candidate.contro
 import { candidateSavedController } from "../../controllers/employer/candidate-saved.controller";
 import { jobApproveController } from "../../controllers/employer/job-approve.controller";
 import { jobApproveUpdateSchema } from "../../validators/employer/job-approve.validator";
+import { companyAddressController } from "../../controllers/employer/company-address.controller";
+import { staticsController } from "../../controllers/employer/statics.controller";
+import { companyVerifyMiddleware } from "../../middlewares/company-verify.middleware";
+import { employerProfileController } from "../../controllers/employer/employer-profile.controller";
+import { updateCurrentProfileSchema } from "../../validators/employer/employer-profile.validator";
 
 const router = express.Router();
+
+//Company
+router.get('/company/address', companyAddressController.findAll);
+
+//CURRENT PROFILE
+router.get('/current-profile', employerProfileController.currentProfile);
+router.patch('/current-profile', validate(updateCurrentProfileSchema), employerProfileController.updateCurrentProfile);
+
+//Company Verify Middleware
+router.use(companyVerifyMiddleware);
 
 //JOB
 router.get('/jobs', jobController.findAll);
@@ -36,5 +51,7 @@ router.delete('/candidate/:candidateId/saved', candidateSavedController.unsaved)
 router.get('/jobs/:jobId/approve-logs', jobApproveController.findByJob);
 router.patch('/jobs/approve-logs/:logId', validate(jobApproveUpdateSchema), jobApproveController.update)
 
+//STATS
+router.get('/stats', staticsController.countAll);
 
 export default router;

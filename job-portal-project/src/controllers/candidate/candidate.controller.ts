@@ -82,4 +82,14 @@ export const candidateController = {
             message: "Create skill candidate"
         });
     },
+
+    async statApplyJob(req: Request, res: Response) {
+        const userId = req.user?.id;
+        const data = await candidateService.statApplyJob(+userId!);
+        return res.json({
+            data,
+            success: true,
+            message: "Get stats job success"
+        })
+    }
 }

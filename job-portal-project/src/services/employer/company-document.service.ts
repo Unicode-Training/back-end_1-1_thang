@@ -2,62 +2,42 @@ import { prisma } from "../../libs/prisma"
 import { CompanyDocument } from "../../prisma/generated/prisma/client";
 
 export const companyDocumentService = {
-    findAll(id: number, userId: number) {
+    findAll(companyId: number) {
         return prisma.companyDocument.findMany({
             where: {
-                company: {
-                    employerProfiles: {
-                        some: {
-                            userId
-                        }
-                    }
-                }
+                companyId
+            },
+            orderBy: {
+                createdAt: 'desc'
             }
         });
     },
 
-    async create(data: CompanyDocument, userId: number) {
-        //Get company
-        const profile = await prisma.employerProfile.findUnique({
-            where: { userId }
-        });
-
+    async create(data: CompanyDocument, companyId: number) {
 
         return prisma.companyDocument.create({
             data: {
                 ...data,
-                companyId: profile?.companyId!
+                companyId
             }
         })
     },
 
-    update(data: CompanyDocument, id: number, userId: number) {
+    update(data: CompanyDocument, id: number, companyId: number) {
         return prisma.companyDocument.update({
             where: {
                 id,
-                company: {
-                    employerProfiles: {
-                        some: {
-                            userId
-                        }
-                    }
-                }
+                companyId
             },
             data
         });
     },
 
-    delete(id: number, userId: number) {
+    delete(id: number, companyId: number) {
         return prisma.companyDocument.delete({
             where: {
                 id,
-                company: {
-                    employerProfiles: {
-                        some: {
-                            userId
-                        }
-                    }
-                }
+                companyId
             }
         })
     }

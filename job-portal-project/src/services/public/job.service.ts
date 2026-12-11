@@ -97,6 +97,16 @@ export const jobService = {
                 take: limit,
                 skip: (page - 1) * limit,
                 where,
+                omit: {
+                    rejectReason: true,
+                    description: true,
+                    requirement: true,
+                    companyId: true,
+                    levelId: true,
+                    expId: true,
+                    salaryId: true,
+                    workId: true,
+                },
                 include: {
                     company: {
                         include: {
@@ -140,7 +150,17 @@ export const jobService = {
 
     async find(id: number) {
         const data = await prisma.job.findUnique({
-            where: { id },
+            where: {
+                id,
+                verificationStatus: "APPROVE",
+            },
+            omit: {
+                companyId: true,
+                levelId: true,
+                expId: true,
+                salaryId: true,
+                workId: true
+            },
             include: {
                 company: {
                     include: {
@@ -167,7 +187,12 @@ export const jobService = {
                 exp: true,
                 level: true,
                 work: true,
-                salary: true
+                salary: true,
+                _count: {
+                    select: {
+                        jobApplies: true
+                    }
+                }
             }
         });
         if (!data) {
@@ -251,6 +276,13 @@ export const jobService = {
         const skip = Math.floor(Math.random() * total);
         const data = await prisma.job.findMany({
             where,
+            omit: {
+                companyId: true,
+                levelId: true,
+                expId: true,
+                salaryId: true,
+                workId: true
+            },
             include: {
                 company: {
                     include: {

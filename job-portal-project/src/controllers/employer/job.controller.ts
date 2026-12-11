@@ -1,19 +1,24 @@
 import { Request, Response } from "express";
 import { jobService } from "../../services/employer/job.service";
+import { JobQuery } from "../../types/job.type";
 
 export const jobController = {
     async findAll(req: Request, res: Response) {
-        const data = await jobService.findAll();
+        const [data, total] = await jobService.findAll(+req.companyId!, req.query as unknown as JobQuery);
         return res.json({
             data,
             success: true,
-            message: 'Get jobs success'
+            message: 'Get jobs success',
+            meta: {
+                total,
+                currentPage: req.query.page ? +req.query.page : 1
+            }
         })
     },
 
     async find(req: Request, res: Response) {
         const { id } = req.params;
-        const data = await jobService.find(+id!);
+        const data = await jobService.find(+id!, +req.companyId!);
         return res.json({
             data,
             success: true,
@@ -34,7 +39,7 @@ export const jobController = {
     async update(req: Request, res: Response) {
         const { id } = req.params;
 
-        const data = await jobService.update(req.body, +id!);
+        const data = await jobService.update(req.body, +id!, req.companyId!);
 
         return res.json({
             data,
@@ -45,7 +50,7 @@ export const jobController = {
 
     async delete(req: Request, res: Response) {
         const { id } = req.params;
-        const data = await jobService.delete(+id!);
+        const data = await jobService.delete(+id!, req.companyId!);
         return res.json({
             data,
             success: true,

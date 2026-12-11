@@ -32,11 +32,12 @@ export const companyAddressService = {
         })
     },
 
-    async updateHeadquarter(id: number) {
+    async updateHeadquarter(id: number, companyId: number) {
         return await prisma.$transaction(async (tx) => {
             await tx.companyAddress.updateMany({
                 where: {
-                    isHeadquarter: true
+                    isHeadquarter: true,
+                    companyId
                 },
                 data: {
                     isHeadquarter: false
@@ -45,7 +46,8 @@ export const companyAddressService = {
 
             return await tx.companyAddress.update({
                 where: {
-                    id
+                    id,
+                    companyId
                 },
                 data: {
                     isHeadquarter: true
@@ -55,16 +57,16 @@ export const companyAddressService = {
         })
     },
 
-    async update(id: number, data: CompanyAddress) {
+    async update(id: number, data: CompanyAddress, companyId: number) {
         return prisma.companyAddress.update({
-            where: { id },
+            where: { id, companyId },
             data
         })
     },
 
-    async delete(id: number) {
+    async delete(id: number, companyId: number) {
         return prisma.companyAddress.delete({
-            where: { id }
+            where: { id, companyId }
         })
     }
 }

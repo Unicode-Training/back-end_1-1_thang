@@ -24,7 +24,7 @@ export const companyAddressController = {
 
     async updateHeadquarter(req: Request, res: Response) {
         const { id } = req.params;
-        const data = await companyAddressService.updateHeadquarter(+id!);
+        const data = await companyAddressService.updateHeadquarter(+id!, req.companyId!);
         return res.json({
             success: true,
             data,
@@ -34,7 +34,7 @@ export const companyAddressController = {
 
     async update(req: Request, res: Response) {
         const { id } = req.params;
-        const data = await companyAddressService.update(+id!, req.body);
+        const data = await companyAddressService.update(+id!, req.body, req.companyId!);
         return res.json({
             success: true,
             data,
@@ -45,7 +45,7 @@ export const companyAddressController = {
 
     async delete(req: Request, res: Response) {
         const { id } = req.params;
-        const data = await companyAddressService.delete(+id!);
+        const data = await companyAddressService.delete(+id!, req.companyId!);
         return res.json({
             success: true,
             data,

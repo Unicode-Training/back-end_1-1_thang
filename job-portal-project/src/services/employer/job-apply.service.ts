@@ -6,8 +6,13 @@ import { JobApply } from "../../prisma/generated/prisma/client";
 import { jobApplyQueue } from "../../queue/job-apply.queue";
 
 export const jobApplyService = {
-    async findAll() {
+    async findAll(companyId: number) {
         const data = await prisma.jobApply.findMany({
+            where: {
+                job: {
+                    companyId
+                }
+            },
             orderBy: {
                 createdAt: 'desc'
             },
@@ -34,9 +39,13 @@ export const jobApplyService = {
         })
     },
 
-    async find(id: number) {
+    async find(id: number, companyId: number) {
         const jobApply = await prisma.jobApply.findUnique({
-            where: { id },
+            where: {
+                id, job: {
+                    companyId
+                }
+            },
             include: {
                 jobApplyStatuses: {
                     orderBy: {
@@ -66,11 +75,14 @@ export const jobApplyService = {
         };
     },
 
-    async updateApplyStatus(id: number, { applyUrl, interviewDate, selectedDate, invitation, note, ...data }: JobApply & { applyUrl: string, interviewDate: Date, selectedDate: Date, invitation: string, note: string }) {
+    async updateApplyStatus(id: number, { applyUrl, interviewDate, selectedDate, invitation, note, ...data }: JobApply & { applyUrl: string, interviewDate: Date, selectedDate: Date, invitation: string, note: string }, companyId: number) {
 
         const currentApply = await prisma.jobApply.findUnique({
             where: {
                 id,
+                job: {
+                    companyId
+                }
             },
             select: {
                 status: true
@@ -80,6 +92,9 @@ export const jobApplyService = {
         const jobApply = await prisma.jobApply.update({
             where: {
                 id,
+                job: {
+                    companyId
+                }
             },
             include: {
                 candidate: {

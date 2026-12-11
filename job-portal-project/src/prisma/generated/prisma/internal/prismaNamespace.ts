@@ -2643,6 +2643,7 @@ export type ProvinceScalarFieldEnum = (typeof ProvinceScalarFieldEnum)[keyof typ
 export const SalaryScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  value: 'value',
   status: 'status',
   position: 'position',
   createdAt: 'createdAt',
