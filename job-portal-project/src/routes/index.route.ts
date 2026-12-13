@@ -8,6 +8,7 @@ import { salaryController } from "../controllers/public/salary.controller";
 import { workController } from "../controllers/public/work.controller";
 import { skillController } from "../controllers/public/skill.controller";
 import { levelController } from "../controllers/public/level.controller";
+import { interestController } from "../controllers/public/interest.controller";
 const router = express.Router();
 router.get('/', (req: Request, res: Response) => {
     res.json({
@@ -27,6 +28,7 @@ router.get('/salary', salaryController.findAll);
 router.get('/works', workController.findAll);
 router.get('/skills', skillController.findAll);
 router.get('/levels', levelController.findAll);
+router.get('/interests', interestController.findAll);
 
 
 export default router;

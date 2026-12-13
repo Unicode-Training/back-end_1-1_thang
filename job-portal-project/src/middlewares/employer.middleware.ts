@@ -11,7 +11,7 @@ export const employerMiddleware = (requiredOwner: boolean = false) => async (req
         }
     });
     if (!profile) {
-        throw new HttpException('Employer not exists');
+        return next();
     }
     if (profile?.verificationStatus === "PENDING") {
         throw new HttpException("Account not yet approved");

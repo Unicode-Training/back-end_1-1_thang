@@ -41,7 +41,7 @@ export const candidateService = {
             } : {}),
 
             ...(provinceId ? {
-                provinceId
+                provinceId: +provinceId
             } : {}),
 
             ...(skillIds ? {

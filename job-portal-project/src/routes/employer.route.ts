@@ -12,8 +12,8 @@ router.use(authMiddleware);
 router.use(verifyMiddleware);
 router.use(roleMiddleware('EMPLOYER'));
 
-router.use(employerMiddleware(false), allEmployerRoute)
-
 router.use(employerMiddleware(true), onlyOwnerRoute);
+
+router.use(employerMiddleware(false), allEmployerRoute)
 
 export default router;
