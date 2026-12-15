@@ -2452,6 +2452,8 @@ export const CompanyScalarFieldEnum = {
   description: 'description',
   reasonRejected: 'reasonRejected',
   reasonBlocked: 'reasonBlocked',
+  reasonReview: 'reasonReview',
+  employerUpdateStaus: 'employerUpdateStaus',
   verificationStatus: 'verificationStatus',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2777,7 +2779,8 @@ export const CompanyOrderByRelevanceFieldEnum = {
   shortDescription: 'shortDescription',
   description: 'description',
   reasonRejected: 'reasonRejected',
-  reasonBlocked: 'reasonBlocked'
+  reasonBlocked: 'reasonBlocked',
+  reasonReview: 'reasonReview'
 } as const
 
 export type CompanyOrderByRelevanceFieldEnum = (typeof CompanyOrderByRelevanceFieldEnum)[keyof typeof CompanyOrderByRelevanceFieldEnum]

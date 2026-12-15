@@ -1,9 +1,11 @@
 import { prisma } from "../../libs/prisma";
 
 const main = async () => {
-    await prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 0`;
-    await prisma.$executeRaw`TRUNCATE TABLE skills`;
-    await prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 1`;
+    await prisma.$transaction([
+        prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 0;`,
+        prisma.$executeRaw`TRUNCATE TABLE skills;`,
+        prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 1;`,
+    ]);
     await prisma.skill.createMany({
         data: [
             {
@@ -24,6 +26,18 @@ const main = async () => {
             },
             {
                 name: 'Tailwind CSS',
+                status: true
+            },
+            {
+                name: 'NodeJS',
+                status: true
+            },
+            {
+                name: 'NestJS',
+                status: true
+            },
+            {
+                name: 'RESTful API',
                 status: true
             }
         ]

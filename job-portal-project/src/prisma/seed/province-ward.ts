@@ -3,10 +3,13 @@ import { prisma } from "../../libs/prisma";
 import data from "./province-ward.json";
 import { Ward } from "../generated/prisma/client";
 const main = async () => {
-    await prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 0`
-    await prisma.$executeRaw`TRUNCATE TABLE wards`;
-    await prisma.$executeRaw`TRUNCATE TABLE provinces`;
-    await prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 1`;
+
+    await prisma.$transaction([
+        prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 0;`,
+        prisma.$executeRaw`TRUNCATE TABLE wards;`,
+        prisma.$executeRaw`TRUNCATE TABLE provinces;`,
+        prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 1;`,
+    ]);
 
     await prisma.$transaction(async (tx) => {
         const provinces = await tx.province.createMany({

@@ -1,7 +1,14 @@
 import { prisma } from "../../libs/prisma";
 
 const main = async () => {
-    await prisma.$executeRaw`TRUNCATE TABLE industry`;
+
+    await prisma.$transaction([
+        prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 0;`,
+        prisma.$executeRaw`TRUNCATE TABLE industry;`,
+        prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 1;`,
+    ]);
+
+
     await prisma.industry.createMany({
         data: [
             {
@@ -19,6 +26,10 @@ const main = async () => {
             {
                 image: "/uploads/icon-4.png",
                 name: "Tài chính"
+            },
+            {
+                image: "/uploads/icon-5.png",
+                name: "Xây dựng"
             }
         ]
     })

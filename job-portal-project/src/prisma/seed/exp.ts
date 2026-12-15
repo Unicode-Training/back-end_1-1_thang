@@ -1,9 +1,13 @@
 import { prisma } from "../../libs/prisma";
 
 const main = async () => {
-    await prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 0`;
-    await prisma.$executeRaw`TRUNCATE TABLE exps`;
-    await prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 1`;
+
+    await prisma.$transaction([
+        prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 0;`,
+        prisma.$executeRaw`TRUNCATE TABLE exps;`,
+        prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 1;`,
+    ]);
+
     await prisma.exp.createMany({
         data: [
             {

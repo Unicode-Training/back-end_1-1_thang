@@ -20,13 +20,18 @@
     "seed:exp": "tsx src/prisma/seed/exp.ts",
     "seed:salary": "tsx src/prisma/seed/salary.ts",
     "seed:work": "tsx src/prisma/seed/work.ts",
-    "seed:admin": "tsx src/prisma/seed/admin.ts"
+    "seed:admin": "tsx src/prisma/seed/admin.ts",
+    "seed:user": "tsx src/prisma/seed/user.ts",
+    "seed:company": "tsx src/prisma/seed/company.ts",
+    "seed:jobs": "tsx src/prisma/seed/job.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@langchain/anthropic": "^1.6.9",
+    "@langchain/core": "^1.5.5",
     "@prisma/adapter-mariadb": "^7.9.1",
     "@prisma/client": "^7.9.1",
     "axios": "^1.20.0",
@@ -39,6 +44,7 @@
     "http-status-codes": "^2.3.0",
     "ioredis": "^6.0.0",
     "jsonwebtoken": "^9.0.3",
+    "langchain": "^1.6.12",
     "moment": "^2.31.0",
     "multer": "^2.5.0",
     "node-cron": "^4.6.0",

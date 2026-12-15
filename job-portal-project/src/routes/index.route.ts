@@ -9,6 +9,7 @@ import { workController } from "../controllers/public/work.controller";
 import { skillController } from "../controllers/public/skill.controller";
 import { levelController } from "../controllers/public/level.controller";
 import { interestController } from "../controllers/public/interest.controller";
+import { AIService } from "../services/ai.service";
 const router = express.Router();
 router.get('/', (req: Request, res: Response) => {
     res.json({
@@ -30,5 +31,9 @@ router.get('/skills', skillController.findAll);
 router.get('/levels', levelController.findAll);
 router.get('/interests', interestController.findAll);
 
+router.post('/test-ai', async (req: Request, res: Response) => {
+    await AIService.approveCompany();
+    return res.json({})
+})
 
 export default router;
