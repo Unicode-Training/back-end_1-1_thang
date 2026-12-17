@@ -68,6 +68,7 @@ export const ModelName = {
   JobApply: 'JobApply',
   JobApproveLog: 'JobApproveLog',
   JobSaved: 'JobSaved',
+  JobSuggest: 'JobSuggest',
   JobInterest: 'JobInterest',
   JobSkill: 'JobSkill',
   Job: 'Job',
@@ -328,6 +329,17 @@ export const JobSavedScalarFieldEnum = {
 } as const
 
 export type JobSavedScalarFieldEnum = (typeof JobSavedScalarFieldEnum)[keyof typeof JobSavedScalarFieldEnum]
+
+
+export const JobSuggestScalarFieldEnum = {
+  id: 'id',
+  candidateId: 'candidateId',
+  jobId: 'jobId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobSuggestScalarFieldEnum = (typeof JobSuggestScalarFieldEnum)[keyof typeof JobSuggestScalarFieldEnum]
 
 
 export const JobInterestScalarFieldEnum = {

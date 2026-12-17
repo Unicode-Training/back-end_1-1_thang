@@ -22,6 +22,7 @@ model Candidate {
     ward                Ward?                @relation(fields: [wardId], references: [id])
     candidateSaveds     CandidateSaved[]
     jobSaveds           JobSaved[]
+    jobSuggests         JobSuggest[]
 
     @@map("candidates")
 }

@@ -58,5 +58,5 @@ export const companyService = {
                 verificationStatus: 'APPROVE'
             }
         })
-    }
+    },
 }

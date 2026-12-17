@@ -4,7 +4,20 @@ import { prisma } from "../libs/prisma";
 import { tool } from "@langchain/core/tools";
 import { HumanMessage, SystemMessage, BaseMessage, ToolMessage } from "@langchain/core/messages";
 
-export const AIService = {
+export const CompanyAIService = {
+    async autoReviewCompanyPending() {
+        const companyList = await prisma.company.findMany({
+            select: {
+                id: true
+            },
+            where: {
+                verificationStatus: "PENDING"
+            }
+        });
+        for (const company of companyList) {
+            await this.approveCompany(company.id);
+        }
+    },
     getCompanyById(id: number) {
         return prisma.company.findUnique({
             where: {
@@ -18,9 +31,8 @@ export const AIService = {
             }
         })
     },
-    async approveCompany() {
+    async approveCompany(id: number) {
 
-        const id = 2;
         const model = new ChatAnthropic({
             model: "claude-sonnet-5", // hoặc model bạn muốn dùng
         });

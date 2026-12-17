@@ -199,6 +199,7 @@ export const jobService = {
             const job = await tx.job.update({
                 where: { id, companyId },
                 data: {
+                    verificationStatus: "PENDING",
                     ...jobData,
                     ...(expire ? { expire: new Date(expire) } : {}),
                 }

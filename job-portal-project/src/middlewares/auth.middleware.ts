@@ -11,6 +11,11 @@ export const authMiddleware = async (req: Request, res: Response, next: NextFunc
         throw new HttpException("Token invalid", 401);
     }
     const user = await userService.find(decoded.id);
+
+    if (user.status === 'BLOCKED') {
+        throw new HttpException("User blocked", 403);
+    }
+
     req.user = user;
     next();
 }

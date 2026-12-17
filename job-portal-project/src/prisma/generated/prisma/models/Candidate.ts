@@ -313,6 +313,7 @@ export type CandidateWhereInput = {
   ward?: Prisma.XOR<Prisma.WardNullableScalarRelationFilter, Prisma.WardWhereInput> | null
   candidateSaveds?: Prisma.CandidateSavedListRelationFilter
   jobSaveds?: Prisma.JobSavedListRelationFilter
+  jobSuggests?: Prisma.JobSuggestListRelationFilter
 }
 
 export type CandidateOrderByWithRelationInput = {
@@ -339,6 +340,7 @@ export type CandidateOrderByWithRelationInput = {
   ward?: Prisma.WardOrderByWithRelationInput
   candidateSaveds?: Prisma.CandidateSavedOrderByRelationAggregateInput
   jobSaveds?: Prisma.JobSavedOrderByRelationAggregateInput
+  jobSuggests?: Prisma.JobSuggestOrderByRelationAggregateInput
   _relevance?: Prisma.CandidateOrderByRelevanceInput
 }
 
@@ -369,6 +371,7 @@ export type CandidateWhereUniqueInput = Prisma.AtLeast<{
   ward?: Prisma.XOR<Prisma.WardNullableScalarRelationFilter, Prisma.WardWhereInput> | null
   candidateSaveds?: Prisma.CandidateSavedListRelationFilter
   jobSaveds?: Prisma.JobSavedListRelationFilter
+  jobSuggests?: Prisma.JobSuggestListRelationFilter
 }, "id" | "userId">
 
 export type CandidateOrderByWithAggregationInput = {
@@ -433,6 +436,7 @@ export type CandidateCreateInput = {
   ward?: Prisma.WardCreateNestedOneWithoutCandidatesInput
   candidateSaveds?: Prisma.CandidateSavedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateInput = {
@@ -456,6 +460,7 @@ export type CandidateUncheckedCreateInput = {
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutCandidateInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestUncheckedCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUpdateInput = {
@@ -478,6 +483,7 @@ export type CandidateUpdateInput = {
   ward?: Prisma.WardUpdateOneWithoutCandidatesNestedInput
   candidateSaveds?: Prisma.CandidateSavedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateInput = {
@@ -501,6 +507,7 @@ export type CandidateUncheckedUpdateInput = {
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutCandidateNestedInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUncheckedUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateCreateManyInput = {
@@ -739,6 +746,20 @@ export type CandidateUpdateOneRequiredWithoutJobSavedsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CandidateUpdateToOneWithWhereWithoutJobSavedsInput, Prisma.CandidateUpdateWithoutJobSavedsInput>, Prisma.CandidateUncheckedUpdateWithoutJobSavedsInput>
 }
 
+export type CandidateCreateNestedOneWithoutJobSuggestsInput = {
+  create?: Prisma.XOR<Prisma.CandidateCreateWithoutJobSuggestsInput, Prisma.CandidateUncheckedCreateWithoutJobSuggestsInput>
+  connectOrCreate?: Prisma.CandidateCreateOrConnectWithoutJobSuggestsInput
+  connect?: Prisma.CandidateWhereUniqueInput
+}
+
+export type CandidateUpdateOneRequiredWithoutJobSuggestsNestedInput = {
+  create?: Prisma.XOR<Prisma.CandidateCreateWithoutJobSuggestsInput, Prisma.CandidateUncheckedCreateWithoutJobSuggestsInput>
+  connectOrCreate?: Prisma.CandidateCreateOrConnectWithoutJobSuggestsInput
+  upsert?: Prisma.CandidateUpsertWithoutJobSuggestsInput
+  connect?: Prisma.CandidateWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CandidateUpdateToOneWithWhereWithoutJobSuggestsInput, Prisma.CandidateUpdateWithoutJobSuggestsInput>, Prisma.CandidateUncheckedUpdateWithoutJobSuggestsInput>
+}
+
 export type CandidateCreateNestedManyWithoutProvinceInput = {
   create?: Prisma.XOR<Prisma.CandidateCreateWithoutProvinceInput, Prisma.CandidateUncheckedCreateWithoutProvinceInput> | Prisma.CandidateCreateWithoutProvinceInput[] | Prisma.CandidateUncheckedCreateWithoutProvinceInput[]
   connectOrCreate?: Prisma.CandidateCreateOrConnectWithoutProvinceInput | Prisma.CandidateCreateOrConnectWithoutProvinceInput[]
@@ -874,6 +895,7 @@ export type CandidateCreateWithoutCandidateExpsInput = {
   ward?: Prisma.WardCreateNestedOneWithoutCandidatesInput
   candidateSaveds?: Prisma.CandidateSavedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutCandidateExpsInput = {
@@ -896,6 +918,7 @@ export type CandidateUncheckedCreateWithoutCandidateExpsInput = {
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutCandidateInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestUncheckedCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutCandidateExpsInput = {
@@ -933,6 +956,7 @@ export type CandidateUpdateWithoutCandidateExpsInput = {
   ward?: Prisma.WardUpdateOneWithoutCandidatesNestedInput
   candidateSaveds?: Prisma.CandidateSavedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutCandidateExpsInput = {
@@ -955,6 +979,7 @@ export type CandidateUncheckedUpdateWithoutCandidateExpsInput = {
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutCandidateNestedInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUncheckedUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutCandidateEducationsInput = {
@@ -976,6 +1001,7 @@ export type CandidateCreateWithoutCandidateEducationsInput = {
   ward?: Prisma.WardCreateNestedOneWithoutCandidatesInput
   candidateSaveds?: Prisma.CandidateSavedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutCandidateEducationsInput = {
@@ -998,6 +1024,7 @@ export type CandidateUncheckedCreateWithoutCandidateEducationsInput = {
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutCandidateInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestUncheckedCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutCandidateEducationsInput = {
@@ -1035,6 +1062,7 @@ export type CandidateUpdateWithoutCandidateEducationsInput = {
   ward?: Prisma.WardUpdateOneWithoutCandidatesNestedInput
   candidateSaveds?: Prisma.CandidateSavedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutCandidateEducationsInput = {
@@ -1057,6 +1085,7 @@ export type CandidateUncheckedUpdateWithoutCandidateEducationsInput = {
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutCandidateNestedInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUncheckedUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutCandidateSavedsInput = {
@@ -1078,6 +1107,7 @@ export type CandidateCreateWithoutCandidateSavedsInput = {
   province?: Prisma.ProvinceCreateNestedOneWithoutCandidatesInput
   ward?: Prisma.WardCreateNestedOneWithoutCandidatesInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutCandidateSavedsInput = {
@@ -1100,6 +1130,7 @@ export type CandidateUncheckedCreateWithoutCandidateSavedsInput = {
   candidateSkills?: Prisma.CandidateSkillUncheckedCreateNestedManyWithoutCandidateInput
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestUncheckedCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutCandidateSavedsInput = {
@@ -1137,6 +1168,7 @@ export type CandidateUpdateWithoutCandidateSavedsInput = {
   province?: Prisma.ProvinceUpdateOneWithoutCandidatesNestedInput
   ward?: Prisma.WardUpdateOneWithoutCandidatesNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutCandidateSavedsInput = {
@@ -1159,6 +1191,7 @@ export type CandidateUncheckedUpdateWithoutCandidateSavedsInput = {
   candidateSkills?: Prisma.CandidateSkillUncheckedUpdateManyWithoutCandidateNestedInput
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUncheckedUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutCandidateSkillsInput = {
@@ -1180,6 +1213,7 @@ export type CandidateCreateWithoutCandidateSkillsInput = {
   ward?: Prisma.WardCreateNestedOneWithoutCandidatesInput
   candidateSaveds?: Prisma.CandidateSavedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutCandidateSkillsInput = {
@@ -1202,6 +1236,7 @@ export type CandidateUncheckedCreateWithoutCandidateSkillsInput = {
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutCandidateInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestUncheckedCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutCandidateSkillsInput = {
@@ -1239,6 +1274,7 @@ export type CandidateUpdateWithoutCandidateSkillsInput = {
   ward?: Prisma.WardUpdateOneWithoutCandidatesNestedInput
   candidateSaveds?: Prisma.CandidateSavedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutCandidateSkillsInput = {
@@ -1261,6 +1297,7 @@ export type CandidateUncheckedUpdateWithoutCandidateSkillsInput = {
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutCandidateNestedInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUncheckedUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutJobAppliesInput = {
@@ -1282,6 +1319,7 @@ export type CandidateCreateWithoutJobAppliesInput = {
   ward?: Prisma.WardCreateNestedOneWithoutCandidatesInput
   candidateSaveds?: Prisma.CandidateSavedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutJobAppliesInput = {
@@ -1304,6 +1342,7 @@ export type CandidateUncheckedCreateWithoutJobAppliesInput = {
   candidateSkills?: Prisma.CandidateSkillUncheckedCreateNestedManyWithoutCandidateInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestUncheckedCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutJobAppliesInput = {
@@ -1341,6 +1380,7 @@ export type CandidateUpdateWithoutJobAppliesInput = {
   ward?: Prisma.WardUpdateOneWithoutCandidatesNestedInput
   candidateSaveds?: Prisma.CandidateSavedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutJobAppliesInput = {
@@ -1363,6 +1403,7 @@ export type CandidateUncheckedUpdateWithoutJobAppliesInput = {
   candidateSkills?: Prisma.CandidateSkillUncheckedUpdateManyWithoutCandidateNestedInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUncheckedUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutJobSavedsInput = {
@@ -1384,6 +1425,7 @@ export type CandidateCreateWithoutJobSavedsInput = {
   province?: Prisma.ProvinceCreateNestedOneWithoutCandidatesInput
   ward?: Prisma.WardCreateNestedOneWithoutCandidatesInput
   candidateSaveds?: Prisma.CandidateSavedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutJobSavedsInput = {
@@ -1406,6 +1448,7 @@ export type CandidateUncheckedCreateWithoutJobSavedsInput = {
   candidateSkills?: Prisma.CandidateSkillUncheckedCreateNestedManyWithoutCandidateInput
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutCandidateInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestUncheckedCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutJobSavedsInput = {
@@ -1443,6 +1486,7 @@ export type CandidateUpdateWithoutJobSavedsInput = {
   province?: Prisma.ProvinceUpdateOneWithoutCandidatesNestedInput
   ward?: Prisma.WardUpdateOneWithoutCandidatesNestedInput
   candidateSaveds?: Prisma.CandidateSavedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutJobSavedsInput = {
@@ -1465,6 +1509,113 @@ export type CandidateUncheckedUpdateWithoutJobSavedsInput = {
   candidateSkills?: Prisma.CandidateSkillUncheckedUpdateManyWithoutCandidateNestedInput
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutCandidateNestedInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUncheckedUpdateManyWithoutCandidateNestedInput
+}
+
+export type CandidateCreateWithoutJobSuggestsInput = {
+  avatar?: string | null
+  phone?: string | null
+  address?: string | null
+  website?: string | null
+  isLookingJob?: boolean
+  cvFile?: string | null
+  jobRole?: string | null
+  income?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutCandidateInput
+  candidateExps?: Prisma.CandidateExpCreateNestedManyWithoutCandidateInput
+  candidateEducations?: Prisma.CandidateEducationCreateNestedManyWithoutCandidateInput
+  candidateSkills?: Prisma.CandidateSkillCreateNestedManyWithoutCandidateInput
+  jobApplies?: Prisma.JobApplyCreateNestedManyWithoutCandidateInput
+  province?: Prisma.ProvinceCreateNestedOneWithoutCandidatesInput
+  ward?: Prisma.WardCreateNestedOneWithoutCandidatesInput
+  candidateSaveds?: Prisma.CandidateSavedCreateNestedManyWithoutCandidateInput
+  jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutCandidateInput
+}
+
+export type CandidateUncheckedCreateWithoutJobSuggestsInput = {
+  id?: number
+  userId: number
+  avatar?: string | null
+  phone?: string | null
+  address?: string | null
+  website?: string | null
+  isLookingJob?: boolean
+  cvFile?: string | null
+  jobRole?: string | null
+  income?: number | null
+  provinceId?: number | null
+  wardId?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  candidateExps?: Prisma.CandidateExpUncheckedCreateNestedManyWithoutCandidateInput
+  candidateEducations?: Prisma.CandidateEducationUncheckedCreateNestedManyWithoutCandidateInput
+  candidateSkills?: Prisma.CandidateSkillUncheckedCreateNestedManyWithoutCandidateInput
+  jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutCandidateInput
+  candidateSaveds?: Prisma.CandidateSavedUncheckedCreateNestedManyWithoutCandidateInput
+  jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutCandidateInput
+}
+
+export type CandidateCreateOrConnectWithoutJobSuggestsInput = {
+  where: Prisma.CandidateWhereUniqueInput
+  create: Prisma.XOR<Prisma.CandidateCreateWithoutJobSuggestsInput, Prisma.CandidateUncheckedCreateWithoutJobSuggestsInput>
+}
+
+export type CandidateUpsertWithoutJobSuggestsInput = {
+  update: Prisma.XOR<Prisma.CandidateUpdateWithoutJobSuggestsInput, Prisma.CandidateUncheckedUpdateWithoutJobSuggestsInput>
+  create: Prisma.XOR<Prisma.CandidateCreateWithoutJobSuggestsInput, Prisma.CandidateUncheckedCreateWithoutJobSuggestsInput>
+  where?: Prisma.CandidateWhereInput
+}
+
+export type CandidateUpdateToOneWithWhereWithoutJobSuggestsInput = {
+  where?: Prisma.CandidateWhereInput
+  data: Prisma.XOR<Prisma.CandidateUpdateWithoutJobSuggestsInput, Prisma.CandidateUncheckedUpdateWithoutJobSuggestsInput>
+}
+
+export type CandidateUpdateWithoutJobSuggestsInput = {
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isLookingJob?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cvFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  income?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutCandidateNestedInput
+  candidateExps?: Prisma.CandidateExpUpdateManyWithoutCandidateNestedInput
+  candidateEducations?: Prisma.CandidateEducationUpdateManyWithoutCandidateNestedInput
+  candidateSkills?: Prisma.CandidateSkillUpdateManyWithoutCandidateNestedInput
+  jobApplies?: Prisma.JobApplyUpdateManyWithoutCandidateNestedInput
+  province?: Prisma.ProvinceUpdateOneWithoutCandidatesNestedInput
+  ward?: Prisma.WardUpdateOneWithoutCandidatesNestedInput
+  candidateSaveds?: Prisma.CandidateSavedUpdateManyWithoutCandidateNestedInput
+  jobSaveds?: Prisma.JobSavedUpdateManyWithoutCandidateNestedInput
+}
+
+export type CandidateUncheckedUpdateWithoutJobSuggestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isLookingJob?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cvFile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  income?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  provinceId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  wardId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  candidateExps?: Prisma.CandidateExpUncheckedUpdateManyWithoutCandidateNestedInput
+  candidateEducations?: Prisma.CandidateEducationUncheckedUpdateManyWithoutCandidateNestedInput
+  candidateSkills?: Prisma.CandidateSkillUncheckedUpdateManyWithoutCandidateNestedInput
+  jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutCandidateNestedInput
+  candidateSaveds?: Prisma.CandidateSavedUncheckedUpdateManyWithoutCandidateNestedInput
+  jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutProvinceInput = {
@@ -1486,6 +1637,7 @@ export type CandidateCreateWithoutProvinceInput = {
   ward?: Prisma.WardCreateNestedOneWithoutCandidatesInput
   candidateSaveds?: Prisma.CandidateSavedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutProvinceInput = {
@@ -1508,6 +1660,7 @@ export type CandidateUncheckedCreateWithoutProvinceInput = {
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutCandidateInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestUncheckedCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutProvinceInput = {
@@ -1575,6 +1728,7 @@ export type CandidateCreateWithoutUserInput = {
   ward?: Prisma.WardCreateNestedOneWithoutCandidatesInput
   candidateSaveds?: Prisma.CandidateSavedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutUserInput = {
@@ -1597,6 +1751,7 @@ export type CandidateUncheckedCreateWithoutUserInput = {
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutCandidateInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestUncheckedCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutUserInput = {
@@ -1634,6 +1789,7 @@ export type CandidateUpdateWithoutUserInput = {
   ward?: Prisma.WardUpdateOneWithoutCandidatesNestedInput
   candidateSaveds?: Prisma.CandidateSavedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutUserInput = {
@@ -1656,6 +1812,7 @@ export type CandidateUncheckedUpdateWithoutUserInput = {
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutCandidateNestedInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUncheckedUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateCreateWithoutWardInput = {
@@ -1677,6 +1834,7 @@ export type CandidateCreateWithoutWardInput = {
   province?: Prisma.ProvinceCreateNestedOneWithoutCandidatesInput
   candidateSaveds?: Prisma.CandidateSavedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateWithoutWardInput = {
@@ -1699,6 +1857,7 @@ export type CandidateUncheckedCreateWithoutWardInput = {
   jobApplies?: Prisma.JobApplyUncheckedCreateNestedManyWithoutCandidateInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedCreateNestedManyWithoutCandidateInput
   jobSaveds?: Prisma.JobSavedUncheckedCreateNestedManyWithoutCandidateInput
+  jobSuggests?: Prisma.JobSuggestUncheckedCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateCreateOrConnectWithoutWardInput = {
@@ -1762,6 +1921,7 @@ export type CandidateUpdateWithoutProvinceInput = {
   ward?: Prisma.WardUpdateOneWithoutCandidatesNestedInput
   candidateSaveds?: Prisma.CandidateSavedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutProvinceInput = {
@@ -1784,6 +1944,7 @@ export type CandidateUncheckedUpdateWithoutProvinceInput = {
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutCandidateNestedInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUncheckedUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateManyWithoutProvinceInput = {
@@ -1837,6 +1998,7 @@ export type CandidateUpdateWithoutWardInput = {
   province?: Prisma.ProvinceUpdateOneWithoutCandidatesNestedInput
   candidateSaveds?: Prisma.CandidateSavedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateWithoutWardInput = {
@@ -1859,6 +2021,7 @@ export type CandidateUncheckedUpdateWithoutWardInput = {
   jobApplies?: Prisma.JobApplyUncheckedUpdateManyWithoutCandidateNestedInput
   candidateSaveds?: Prisma.CandidateSavedUncheckedUpdateManyWithoutCandidateNestedInput
   jobSaveds?: Prisma.JobSavedUncheckedUpdateManyWithoutCandidateNestedInput
+  jobSuggests?: Prisma.JobSuggestUncheckedUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateManyWithoutWardInput = {
@@ -1889,6 +2052,7 @@ export type CandidateCountOutputType = {
   jobApplies: number
   candidateSaveds: number
   jobSaveds: number
+  jobSuggests: number
 }
 
 export type CandidateCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1898,6 +2062,7 @@ export type CandidateCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   jobApplies?: boolean | CandidateCountOutputTypeCountJobAppliesArgs
   candidateSaveds?: boolean | CandidateCountOutputTypeCountCandidateSavedsArgs
   jobSaveds?: boolean | CandidateCountOutputTypeCountJobSavedsArgs
+  jobSuggests?: boolean | CandidateCountOutputTypeCountJobSuggestsArgs
 }
 
 /**
@@ -1952,6 +2117,13 @@ export type CandidateCountOutputTypeCountJobSavedsArgs<ExtArgs extends runtime.T
   where?: Prisma.JobSavedWhereInput
 }
 
+/**
+ * CandidateCountOutputType without action
+ */
+export type CandidateCountOutputTypeCountJobSuggestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobSuggestWhereInput
+}
+
 
 export type CandidateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1977,6 +2149,7 @@ export type CandidateSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   ward?: boolean | Prisma.Candidate$wardArgs<ExtArgs>
   candidateSaveds?: boolean | Prisma.Candidate$candidateSavedsArgs<ExtArgs>
   jobSaveds?: boolean | Prisma.Candidate$jobSavedsArgs<ExtArgs>
+  jobSuggests?: boolean | Prisma.Candidate$jobSuggestsArgs<ExtArgs>
   _count?: boolean | Prisma.CandidateCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["candidate"]>
 
@@ -2010,6 +2183,7 @@ export type CandidateInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   ward?: boolean | Prisma.Candidate$wardArgs<ExtArgs>
   candidateSaveds?: boolean | Prisma.Candidate$candidateSavedsArgs<ExtArgs>
   jobSaveds?: boolean | Prisma.Candidate$jobSavedsArgs<ExtArgs>
+  jobSuggests?: boolean | Prisma.Candidate$jobSuggestsArgs<ExtArgs>
   _count?: boolean | Prisma.CandidateCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -2025,6 +2199,7 @@ export type $CandidatePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     ward: Prisma.$WardPayload<ExtArgs> | null
     candidateSaveds: Prisma.$CandidateSavedPayload<ExtArgs>[]
     jobSaveds: Prisma.$JobSavedPayload<ExtArgs>[]
+    jobSuggests: Prisma.$JobSuggestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2390,6 +2565,7 @@ export interface Prisma__CandidateClient<T, Null = never, ExtArgs extends runtim
   ward<T extends Prisma.Candidate$wardArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Candidate$wardArgs<ExtArgs>>): Prisma.Prisma__WardClient<runtime.Types.Result.GetResult<Prisma.$WardPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   candidateSaveds<T extends Prisma.Candidate$candidateSavedsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Candidate$candidateSavedsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CandidateSavedPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   jobSaveds<T extends Prisma.Candidate$jobSavedsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Candidate$jobSavedsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobSavedPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  jobSuggests<T extends Prisma.Candidate$jobSuggestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Candidate$jobSuggestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobSuggestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2960,6 +3136,30 @@ export type Candidate$jobSavedsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.JobSavedScalarFieldEnum | Prisma.JobSavedScalarFieldEnum[]
+}
+
+/**
+ * Candidate.jobSuggests
+ */
+export type Candidate$jobSuggestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobSuggest
+   */
+  select?: Prisma.JobSuggestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobSuggest
+   */
+  omit?: Prisma.JobSuggestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobSuggestInclude<ExtArgs> | null
+  where?: Prisma.JobSuggestWhereInput
+  orderBy?: Prisma.JobSuggestOrderByWithRelationInput | Prisma.JobSuggestOrderByWithRelationInput[]
+  cursor?: Prisma.JobSuggestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobSuggestScalarFieldEnum | Prisma.JobSuggestScalarFieldEnum[]
 }
 
 /**

@@ -32,6 +32,7 @@ model Job {
     jobApplies         JobApply[]
     jobSaveds          JobSaved[]
     jobApproveLogs     JobApproveLog[]
+    jobSuggests        JobSuggest[]
 
     @@map("jobs")
 }

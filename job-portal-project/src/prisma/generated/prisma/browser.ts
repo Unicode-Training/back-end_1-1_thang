@@ -103,6 +103,11 @@ export type JobApproveLog = Prisma.JobApproveLogModel
  */
 export type JobSaved = Prisma.JobSavedModel
 /**
+ * Model JobSuggest
+ * 
+ */
+export type JobSuggest = Prisma.JobSuggestModel
+/**
  * Model JobInterest
  * 
  */

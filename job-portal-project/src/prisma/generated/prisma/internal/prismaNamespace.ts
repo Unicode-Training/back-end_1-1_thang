@@ -414,6 +414,7 @@ export const ModelName = {
   JobApply: 'JobApply',
   JobApproveLog: 'JobApproveLog',
   JobSaved: 'JobSaved',
+  JobSuggest: 'JobSuggest',
   JobInterest: 'JobInterest',
   JobSkill: 'JobSkill',
   Job: 'Job',
@@ -440,7 +441,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "candidateExp" | "candidateEducation" | "candidateSaved" | "candidateSkill" | "candidate" | "companyAddress" | "companyDocument" | "companyScale" | "company" | "employerProfile" | "exp" | "industry" | "interest" | "jobApplyStatus" | "jobApply" | "jobApproveLog" | "jobSaved" | "jobInterest" | "jobSkill" | "job" | "level" | "logging" | "province" | "salary" | "skill" | "user" | "ward" | "work"
+    modelProps: "candidateExp" | "candidateEducation" | "candidateSaved" | "candidateSkill" | "candidate" | "companyAddress" | "companyDocument" | "companyScale" | "company" | "employerProfile" | "exp" | "industry" | "interest" | "jobApplyStatus" | "jobApply" | "jobApproveLog" | "jobSaved" | "jobSuggest" | "jobInterest" | "jobSkill" | "job" | "level" | "logging" | "province" | "salary" | "skill" | "user" | "ward" | "work"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1566,6 +1567,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    JobSuggest: {
+      payload: Prisma.$JobSuggestPayload<ExtArgs>
+      fields: Prisma.JobSuggestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.JobSuggestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSuggestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.JobSuggestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSuggestPayload>
+        }
+        findFirst: {
+          args: Prisma.JobSuggestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSuggestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.JobSuggestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSuggestPayload>
+        }
+        findMany: {
+          args: Prisma.JobSuggestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSuggestPayload>[]
+        }
+        create: {
+          args: Prisma.JobSuggestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSuggestPayload>
+        }
+        createMany: {
+          args: Prisma.JobSuggestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.JobSuggestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSuggestPayload>
+        }
+        update: {
+          args: Prisma.JobSuggestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSuggestPayload>
+        }
+        deleteMany: {
+          args: Prisma.JobSuggestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.JobSuggestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.JobSuggestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSuggestPayload>
+        }
+        aggregate: {
+          args: Prisma.JobSuggestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateJobSuggest>
+        }
+        groupBy: {
+          args: Prisma.JobSuggestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobSuggestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.JobSuggestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobSuggestCountAggregateOutputType> | number
+        }
+      }
+    }
     JobInterest: {
       payload: Prisma.$JobInterestPayload<ExtArgs>
       fields: Prisma.JobInterestFieldRefs
@@ -2564,6 +2631,17 @@ export const JobSavedScalarFieldEnum = {
 export type JobSavedScalarFieldEnum = (typeof JobSavedScalarFieldEnum)[keyof typeof JobSavedScalarFieldEnum]
 
 
+export const JobSuggestScalarFieldEnum = {
+  id: 'id',
+  candidateId: 'candidateId',
+  jobId: 'jobId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobSuggestScalarFieldEnum = (typeof JobSuggestScalarFieldEnum)[keyof typeof JobSuggestScalarFieldEnum]
+
+
 export const JobInterestScalarFieldEnum = {
   id: 'id',
   jobId: 'jobId',
@@ -3175,6 +3253,7 @@ export type GlobalOmitConfig = {
   jobApply?: Prisma.JobApplyOmit
   jobApproveLog?: Prisma.JobApproveLogOmit
   jobSaved?: Prisma.JobSavedOmit
+  jobSuggest?: Prisma.JobSuggestOmit
   jobInterest?: Prisma.JobInterestOmit
   jobSkill?: Prisma.JobSkillOmit
   job?: Prisma.JobOmit

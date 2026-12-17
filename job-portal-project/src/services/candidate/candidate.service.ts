@@ -17,7 +17,12 @@ export const candidateService = {
                 userId
             },
             include: {
-                user: true
+                user: true,
+                jobSuggests: {
+                    include: {
+                        job: true
+                    }
+                }
             }
         });
         if (!candidate) {
